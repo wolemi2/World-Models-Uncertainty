@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "When Does a World Model's Uncertainty Change the Plan? Code and supplement"
+authors:
+  - family-names: Oyebamiji
+    given-names: Oluwole K.
+    affiliation: "School of Computer Science, University of Birmingham"
+license: MIT
+preferred-citation:
+  type: conference-paper
+  title: "When Does a World Model's Uncertainty Change the Plan? A Compact Neural Ensemble for Peatland Restoration"
+  authors:
+    - family-names: Oyebamiji
+      given-names: Oluwole K.
+  collection-title: "Advances in Neural Networks - ISNN 2027"
+  publisher:
+    name: Springer
+  year: 2027

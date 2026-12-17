@@ -1,0 +1,12 @@
+# Versions used for the paper's runs; later minor versions are expected to work.
+numpy>=2.0
+pandas>=2.2
+pyarrow>=15
+scipy>=1.13
+scikit-learn>=1.5
+torch>=2.4
+# Needed only by the planner wrappers and the SVGP scripts, which import the wider project's code
+gpytorch>=1.12
+joblib
+threadpoolctl
+matplotlib

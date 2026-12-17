@@ -1,0 +1,390 @@
+\documentclass[10pt]{article}
+\input{../../preamble.tex}
+\usepgfplotslibrary{groupplots}
+\usepackage[section]{placeins}
+\renewcommand{\qedsymbol}{}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thetheorem}{S\arabic{theorem}}
+\newcommand{\paper}{the paper}
+\setlength{\tabcolsep}{3pt}
+\makeatletter\newcommand{\tabin}[1]{\@@input #1 }\makeatother
+
+\title{Supplementary Material for\\``When Does a World Model's Uncertainty Change the Plan?\\A Compact Neural Ensemble for Peatland Restoration''}
+\author{Oluwole K. Oyebamiji\\[2pt]\small School of Computer Science, University of Birmingham, Edgbaston, Birmingham B15~2TT, UK\\\small \texttt{o.k.oyebamiji@bham.ac.uk}, \texttt{oyebamijioluwole@gmail.com}}
+\date{ISNN 2027, Paper 68}
+
+\begin{document}
+\maketitle
+
+\noindent This supplement accompanies the camera-ready paper. It gives the material that the 8-page limit left out, namely the cell cohort and the intervention priors, the tuning and cost of every model, the per-regime and per-target accuracy, the 18-month evaluation, further theoretical results with proofs, the original margin plot and the full sensitivity tables. Equations, tables, figures and results carry the prefix S. Lemma~1, Corollaries~1 and 2 and Propositions~1 and 2 refer to the paper. Every number in Tables~\ref{tab:s-regime} to \ref{tab:s-mc} is produced from saved results by \texttt{make\_supplement\_tables.py} in the code repository, and $\pm$ is the half-width of a 95\% interval from 2{,}000 resamples of the 2{,}422 cells, shared by all models so that differences can be paired.
+
+\tableofcontents
+
+\section{Data, Cells and Intervention Priors}\label{sec:s-data}
+
+\paragraph{Panel and inputs.} The unit is a one-kilometre cell that intersects mapped peat, giving 2{,}422 cells and 96 months from January 2018 to December 2025. Of 230{,}090 monthly transitions, 216{,}564 have every input and target. The six targets are NDVI and NDWI from Sentinel-2 \cite{drusch2012sentinel2} and VV and VH backscatter on the ascending and descending orbits of Sentinel-1 \cite{torres2012sentinel1}, the latter in linear units. The 69 inputs are the current state, monthly rainfall and mean temperature from HadUK-Grid \cite{hollis2019haduk}, five static covariates (peat depth, bare-peat and drainage fractions, slope and elevation), the month as sine and cosine, lags of state and forcing at 1, 3, 6 and 12 months, $\log_{10}$ backscatter at lags 0 to 12 and two forcing anomalies against the 2018 to 2021 climatology. Training uses transitions ending in 2019 to 2021 (68{,}912 rows), selection and calibration use 2022 (25{,}985 rows), and 2023, 2024 and 2025 (25{,}029, 24{,}273 and 26{,}505 rows) were kept out of fitting, selection and calibration. The regimes of Table~\ref{tab:s-regime} group the 2023 to 2025 cell-months by the temperature or rainfall anomaly against the pre-2023 climatology. Warm, cool, wet and dry need $|z|\ge1$ for the relevant anomaly, and moderate needs both $|z|<0.5$, so the regimes overlap and do not partition the rows.
+
+\paragraph{Cell cohort.} Before any policy was run, the wider project chose 20 cells on 1 January 2023 by a deterministic maximin rule. The eight features in Table~\ref{tab:s-cohort} are scaled robustly (median and interquartile range), the first cell is the one closest to the multivariate median, and each further cell maximises its smallest distance to the cells already chosen. The rule never sees a planning outcome. Eighteen cells had the 13 months of history that the GP's lagged inputs need. Taking every third of these, in order of selection among the eligible cells, gives the six main cells of the paper, and the other 12 form the further cells of the robustness check.
+
+\begin{table}[!htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{2pt}\caption{The 20 cells of the cohort in order of selection. ``Main'' marks the six cells of the paper, ``further'' the 12 cells added for the robustness check and ``excluded'' the two cells with too short a history. Health is the project's initial health index and residual is the GP's one-step NRMSE on the cell before selection.}\label{tab:s-cohort}
+\begin{tabular}{@{}rllrrrrrrrr@{}}
+\toprule
+Rank & Cell & Role & Bare peat & Drainage & NDVI & NDWI & Elevation (m) & Slope ($^\circ$) & Health & Residual \\
+\midrule
+\tabin{tables/tab_cohort.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Intervention priors.} No usable cell-level record of past interventions exists, so the simulator imposes effects taken from an engineering contract (Table~\ref{tab:s-actions}). For each executed action, the effect on target $j$ rises linearly after a delay, holds on a plateau and then decays, and its peak is a fraction of the target's 2018 to 2022 standard deviation, multiplied by the dose (one half or one) and by the efficacy factor $\mathrm{clip}(1+\sigma_e\varepsilon,0,2)$ with $\varepsilon\sim\mathcal N(0,1)$ and $\sigma_e=0.30$ in the central setting. Latent restoration variables are raised in the same way and gate later actions, for example \emph{Sphagnum} needs a surface stability of at least 0.55, a hydrological recovery of at least 0.40 and a vegetation establishment of at least 0.35. Each action has a cooldown before it may be repeated. The reward of one month is a weighted sum of state changes (\input{tables/reward_weights.tex}), less 0.45 times the action cost, 0.35 for an invalid action and 0.04 for a clipped state, discounted at 0.985 per month, with a terminal health term of weight 1. These numbers are plausible engineering choices, not estimates from monitored sites, and every planning result is conditional on them.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Intervention priors at full dose. Cost is in abstract budget units, the effect curve gives the delay, rise, plateau and decay in months, and the peaks are fractions of the target's standard deviation. Every radar channel has the same peak.}\label{tab:s-actions}
+\begin{tabular}{@{}lrrcrrr>{\raggedright\arraybackslash}p{4.2cm}@{}}
+\toprule
+Action & Cost & Cooldown & Curve & NDVI & NDWI & Radar & Latent changes \\
+\midrule
+\tabin{tables/tab_actions.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{State-dependent effects.} The counterexample requested by Reviewer HQdQ multiplies every effect increment on target $j$ by
+\begin{equation}\label{eq:s-kappa}
+c_j(x)=\mathrm{clip}\Bigl\{1-k\,\mathrm{sign}(p_j)\,\frac{x_j-x_{0,j}}{\mathrm{sd}_j},\,0,\,2\Bigr\},
+\end{equation}
+where $p_j$ is the action's peak effect on $j$, $x_j$ the current simulated state, $x_{0,j}$ the state at the decision and $\mathrm{sd}_j$ the target scale. The effect therefore weakens once the state has moved in the intended direction and strengthens when it has moved the other way, and because $x_j$ comes from the world model's draws the effect depends on the world model's predicted state. With $k=0$ the simulator is the additive one of the paper. The planner was run with $k=0.5$ and $k=1$.
+
+\section{Models, Tuning and Cost}\label{sec:s-models}
+
+\begin{figure}[!htbp]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[font=\small]
+\node[blk=gray!10, text width=26mm] (x) at (0,0) {Inputs $x_t\in\R^{69}$,\\standardised on\\2019 to 2021};
+\node[blk=blue!6, text width=44mm] (rd) at (4.9,2.3) {Ridge centre $\beta_j^\top x_t$ for each target,\\penalty $\alpha_j$ chosen on 2022};
+\node[blk=orange!10, text width=34mm] (tr) at (4.9,0) {Trunk $h_\theta$, two layers\\$69\to64\to64$, ReLU};
+\node[blk=orange!10, text width=30mm] (mh) at (9.4,0) {Mean head\\$m_\theta(x)\in\R^6$};
+\node[blk=orange!10, text width=30mm] (vh) at (9.4,-2.2) {Log-variance head\\$\ell_\theta(x)\in\R^6$};
+\node[blk=green!8, text width=40mm] (mem) at (14.4,0) {Member $k$\\$\mu_{kj}=\beta_j^\top x+\varsigma_j m_{\theta_k,j}(x)$\\$v_{kj}=\varsigma_j^2\exp\ell_{\theta_k,j}(x)$};
+\node[blk=green!8, text width=40mm] (ens) at (14.4,-2.2) {Mixture of seeds 0, 1, 2\\$\bar\mu_j$, $\bar v_j$ (Prop.~\ref{prop:s-mix}),\\factor $s_j$ (Prop.~\ref{prop:s-cal})};
+\draw[arr] (x.east) -- ++(0.5,0) |- (rd.west);
+\draw[arr] (x.east) -- (tr.west);
+\draw[arr] (tr.east) -- (mh.west);
+\draw[arr] (tr.east) -- ++(0.5,0) |- (vh.west);
+\draw[arr] (rd.east) -| (mem.north);
+\draw[arr] (mh.east) -- (mem.west);
+\draw[arr] (vh.east) -- ++(0.6,0) |- ([yshift=-4mm]mem.west);
+\draw[arr] (mem.south) -- (ens.north);
+\node[draw,dashed,rounded corners,fit=(tr)(mh),inner sep=4pt] (s1) {};
+\node[font=\scriptsize,anchor=south] at (s1.north) {Stage 1, least squares on the ridge residual, Adam, learning rate $3\times10^{-4}$, weight decay $10^{-4}$};
+\node[draw,dotted,thick,rounded corners,fit=(vh),inner sep=4pt] (s2) {};
+\node[font=\scriptsize,anchor=north,align=center] at (s2.south) {Stage 2, Gaussian NLL, trunk and mean head frozen};
+\end{tikzpicture}}
+\caption{The heteroscedastic residual ensemble in detail. The ridge centre is fitted first. Stage one trains the trunk and the mean head on the standardised ridge residual with early stopping on the 2022 error, and stage two freezes them and trains the log-variance head by Gaussian NLL with early stopping on the 2022 NLL. Each seed has 9{,}420 network parameters, and the three seeds and the six ridge models (420 parameters) give 28{,}680 in all.}\label{fig:s-hre}
+\end{figure}
+
+The HRE's ridge penalties, chosen per target on the 2022 NRMSE, are $10^4$, $10^3$, $3\times10^4$, $10^4$, $10^4$ and $3\times10^4$ for NDVI, NDWI and the four radar channels. Stage one stopped after 11, 12 and 36 epochs for the three seeds and stage two after 53, 25 and 13. The 2022 calibration factors are 0.70, 0.95, 0.71, 0.77, 1.05 and 0.85, so the uncalibrated mixture is too wide on five of six targets.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Tuning budget and cost of every model. Training time is per seed on four CPU threads. The planning step scores 343 sequences on every particle, that is 175{,}616 inputs at 512 particles and 702{,}464 at 2{,}048, and is timed through the planner's own adapter on the same four threads (median of three runs for the SVGP and five for the HRE). Memory is the additional peak resident memory during the step.}\label{tab:s-cost}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{5.6cm}rrrr@{}}
+\toprule
+Model & Tuning & Parameters & Training & Step, 512 & Step, 2{,}048 \\
+\midrule
+Persistence & none & 0 & -- & -- & -- \\
+Ridge & penalty per target chosen on the 2022 NRMSE & 420 & $<1$\,s & -- & -- \\
+MLP ensemble & none (two layers of 128 units, three seeds, homoscedastic variance calibrated on 2022) & 78{,}738 & 4.8\,s & -- & -- \\
+SVGP \cite{hensman2013bigdata} & per target, linear part (ridge or least squares on 13 or 69 inputs), Mat\'ern-5/2 kernel with automatic relevance determination with or without a seasonal term, and separate mean and variance roles, over three temporal folds and three seeds; rational-quadratic, RBF and two-layer deep-GP challengers did not improve it; final stage about 1\,h & 3{,}011{,}580 & -- & 116\,s, 0.36\,GB & 457\,s, 0.79\,GB \\
+HRE (ours) & width $\{64,128\}$ $\times$ learning rate $\{10^{-3},3\times10^{-4}\}$ $\times$ scheme $\{$two-stage, $\beta$-NLL with $\beta=0.5$ or 1$\}$, 12 settings on 2022 \cite{seitzer2022pitfalls} & 28{,}680 & 4.6\,s & 0.43\,s, 0.27\,GB & 1.29\,s, 0.76\,GB \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On a laptop with an Apple M3 Pro the HRE's planning step at 2{,}048 particles took 0.94\,s on the CPU and 0.54\,s on the Apple GPU (MPS). The HRE is 270 times faster than the SVGP at 512 particles and 355 times at 2{,}048. The memory of the step is dominated by the input batch, so the two models need similar memory during planning although their stored parameters differ by a factor of 105.
+
+\section{Further Theoretical Results}\label{sec:s-theory}
+
+The paper's Lemma~1 and Corollary~1 need no assumption on the dynamics. The results below support the HRE's construction and the interpretation of its calibration.
+
+\begin{proposition}[Moments of the seed mixture]\label{prop:s-mix}
+Let member $k\in\{1,\dots,K\}$ predict $\mathcal N(\mu_k,v_k)$ and let the ensemble be the equal-weight mixture. Its mean is $\bar\mu=\frac1K\sum_k\mu_k$ and its variance is $\bar v=\frac1K\sum_kv_k+\frac1K\sum_k(\mu_k-\bar\mu)^2$, the sum of the mean aleatoric variance and the between-seed (epistemic) variance.
+\end{proposition}
+\begin{proof}
+Let $I$ be uniform on $\{1,\dots,K\}$ and $Y\mid I=k\sim\mathcal N(\mu_k,v_k)$. Then $\E Y=\E\{\E(Y\mid I)\}=\bar\mu$, and by the law of total variance $\Var Y=\E\{\Var(Y\mid I)\}+\Var\{\E(Y\mid I)\}$, which is the stated sum.
+\end{proof}
+
+\begin{proposition}[Variance calibration factor]\label{prop:s-cal}
+For residuals $r_i$ and predicted variances $\sigma_i^2>0$, $i=1,\dots,n$, the Gaussian NLL of the scaled variance $s\sigma_i^2$, namely $L(s)=\frac1{2n}\sum_i\{\log(2\pi s\sigma_i^2)+r_i^2/(s\sigma_i^2)\}$, has the unique minimiser $s^\star=\frac1n\sum_ir_i^2/\sigma_i^2$ whenever some $r_i\ne0$. After scaling, the mean squared standardised residual on the calibration set equals one.
+\end{proposition}
+\begin{proof}
+$L'(s)=\frac1{2s}-\frac{1}{2ns^2}\sum_ir_i^2/\sigma_i^2$ vanishes only at $s^\star$, and $L'(s)<0$ for $s<s^\star$ and $L'(s)>0$ for $s>s^\star$, so $s^\star$ is the unique minimiser. The second claim is $\frac1n\sum_ir_i^2/(s^\star\sigma_i^2)=1$.
+\end{proof}
+
+\begin{proposition}[Fitted variance under concept shift]\label{prop:s-shift}
+Suppose a predictor $x\mapsto(\mu(x),v(x))$ is fitted before a shift in which $p(y\mid x)$ changes and $p(x)$ does not. The reported variance at every input is unchanged. If the standardised residual $(y-\mu(x))/\sqrt{v(x)}$ is $\mathcal N(0,\kappa^2)$ after the shift, the coverage of the nominal 95\% interval is $2\Phi(1.96/\kappa)-1$.
+\end{proposition}
+\begin{proof}
+The predictor is a fixed function of $x$, so $v(x)$ cannot depend on the new $p(y\mid x)$, and since $p(x)$ is unchanged the distribution of reported variances is unchanged too. For the coverage, $\Pr\{|y-\mu(x)|\le1.96\sqrt{v(x)}\}=\Pr(|Z|\le1.96/\kappa)$ with $Z\sim\mathcal N(0,1)$.
+\end{proof}
+
+\begin{corollary}[Inflation implied by coverage]\label{cor:s-kappa}
+Under Proposition~\ref{prop:s-shift}, an observed coverage $c\in(0,1)$ implies $\kappa=1.96/\Phi^{-1}\{(1+c)/2\}$.
+\end{corollary}
+\begin{proof}
+Solve $c=2\Phi(1.96/\kappa)-1$ for $\kappa$, which is possible because $\Phi$ is strictly increasing.
+\end{proof}
+
+\paragraph{Flat variance under shift.} The year 2023 is hard for every model, including persistence (macro NRMSE 0.716 against 0.532 to 0.567 in the other years). The HRE's standard deviation depends on the inputs (within-year coefficient of variation 0.12 to 0.14, against 0.09 for the homoscedastic ensemble) but hardly moves between years. For NDVI it lies between 0.0701 and 0.0726 from 2022 to 2025, while the NDVI coverage falls from 0.949 to 0.859 in 2023. By Corollary~\ref{cor:s-kappa} this implies $\kappa^2\approx1.77$, close to the 1.83 implied for the SVGP. The forcing anomalies, the only inputs that could signal the change, were unremarkable in 2023. Proposition~\ref{prop:s-shift} explains why neither model's uncertainty rose in the hard year, and why an input-dependent variance does not by itself protect a planner against a change in the conditional law.
+
+\begin{remark}[The bound is sufficient, not necessary]\label{rem:s-suff}
+Lemma~1 guarantees a decision when $\max_a\{\eta(a)-\eta(a_P)\}<\Delta_P$, but a decision outside the bound need not change, because the sequence that gains most need not be the runner-up. Over the 2{,}016 comparisons of Section~\ref{sec:s-plan}, 281 decisions lay outside the bound, 98 of them changed their plan and 183 kept it, while no decision inside the bound changed, as the lemma requires.
+\end{remark}
+
+\begin{remark}[Why state-dependent effects break Proposition~1]\label{rem:s-kappa}
+Proposition~1 needs an effect that does not read the state. Under \eqref{eq:s-kappa} with $k>0$ the effect depends on the simulated state and hence on the world model's noise, so $G(a)=c(a)+N(a)$ with a noise term that differs between sequences, and $\eta(a)$ is no longer constant. The size of the resulting spread depends on how much the effect varies over the range of the world model's draws, which is what Section~\ref{sec:s-plan} measures.
+\end{remark}
+
+\section{Forecasting Accuracy in Detail}\label{sec:s-fore}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Macro NRMSE one month ahead by year and by forcing regime (the former per-regime rows of Table~1). Bold marks the best in each row.}\label{tab:s-regime}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & Persistence & Ridge & MLP ens. & SVGP & HRE (ours) \\
+\midrule
+\tabin{tables/tab_regime.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{NRMSE one month ahead for each of the six targets. Bold marks the best in each row.}\label{tab:s-targets}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & Persistence & Ridge & MLP ens. & SVGP & HRE (ours) \\
+\midrule
+\tabin{tables/tab_targets.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Paired differences in NRMSE one month ahead (HRE minus the other model, so a negative value favours the HRE), from the shared cell bootstrap.}\label{tab:s-paired}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{HRE $-$ SVGP} & \multicolumn{3}{c}{HRE $-$ MLP ensemble} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+ & Macro & NDVI & NDWI & Macro & NDVI & NDWI \\
+\midrule
+\tabin{tables/tab_paired.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Calibration in 2023, macro average over targets, with 95\% cell-bootstrap intervals in brackets. The last rows are paired differences.}\label{tab:s-calib}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & NLL & Coverage of the 95\% interval \\
+\midrule
+\tabin{tables/tab_calib.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Tables~\ref{tab:s-regime} to \ref{tab:s-calib} show that the HRE and the SVGP are level over the three held-out years, that the HRE is the more accurate on NDVI and on the descending radar channels and that the SVGP is the more accurate on NDWI, on the ascending radar channels and in 2025. Among the regimes the HRE is ahead in wet and cool months and behind in dry months. The three probabilistic models are level on NLL, and all three fall slightly short of 95\% coverage in 2023.
+
+\paragraph{Eighteen months ahead.} Table~\ref{tab:s-h18} gives the recursive forecast over 18 months from a December 2022 origin for the 1{,}889 cells with a complete record. Persistence is the most accurate model on all four radar channels and the SVGP on NDVI, and the project's MLP is best on NDWI. The HRE's mean forecast is more accurate than the SVGP's on both ascending radar channels. The HRE's standard deviation tracks its error on NDVI and on all four radar channels (Spearman 0.33 to 0.68), whereas the SVGP's does so only on the two ascending radar channels. Section~5.1 of the paper gives three causes of the HRE's weaker 18-month accuracy, namely one-step training, an unstable ridge centre when iterated (macro NRMSE 1.249) and Gaussian backscatter draws that can fall below zero before the $\log_{10}$ lags are formed. The last cause explains the poor particle mean of both models (1.422 for the HRE and 1.438 for the SVGP). The result rests on a single origin.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Recursive forecast 18 months ahead from December 2022 (1{,}889 cells). NRMSE is for the mean forecast, and coverage, NLL and the Spearman correlation between predictive standard deviation and absolute error are for the calibrated predictive distribution. The ridge column is the HRE's own centre and the MLP is the project's per-target MLP, not the refitted ensemble. Bold marks the lowest NRMSE in each row.}\label{tab:s-h18}
+\begin{tabular}{@{}lrrrrrrrrrrr@{}}
+\toprule
+ & \multicolumn{5}{c}{NRMSE} & \multicolumn{2}{c}{Coverage} & \multicolumn{2}{c}{NLL} & \multicolumn{2}{c}{Spearman} \\
+\cmidrule(lr){2-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}\cmidrule(l){11-12}
+ & Pers. & Ridge & MLP & SVGP & HRE & SVGP & HRE & SVGP & HRE & SVGP & HRE \\
+\midrule
+\tabin{tables/tab_h18.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Planning Results in Detail}\label{sec:s-plan}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[font=\small]
+\node[blk=purple!8, text width=36mm] (P) at (0,0) {Reference $P$\\full world-model belief\\efficacy uncertain};
+\node[blk=blue!6, text width=36mm] (K) at (-4.6,-2.2) {$K$, full world-model belief\\efficacy known};
+\node[blk=blue!6, text width=36mm] (M) at (4.6,-2.2) {$M$, world-model mean\\efficacy uncertain};
+\node[blk=gray!10, text width=36mm] (MK) at (-4.6,-4.6) {World-model mean\\efficacy known};
+\draw[arr,<->] (P) -- node[above left,font=\scriptsize,align=center]{efficacy\\uncertainty} (K);
+\draw[arr,<->] (P) -- node[above right,font=\scriptsize,align=center]{world model,\\efficacy uncertain} (M);
+\draw[arr,<->] (K) -- node[left,font=\scriptsize,align=center]{world model,\\efficacy known} (MK);
+\node[blk=green!8, text width=52mm] (L) at (3.2,-4.6) {Each belief scores all 343 sequences\\on the same 2{,}048 particles, and\\$\Delta$, $\tilde\eta$ and the regret are logged\\for every comparison};
+\end{tikzpicture}
+\caption{The four beliefs and the three comparisons. Every comparison is made on common particles along a common reference path, so Lemma~1 is exact for the computed scores.}\label{fig:s-design}
+\end{figure}
+
+\paragraph{Design.} Each setting runs the four beliefs of Fig.~\ref{fig:s-design} at decision months 0, 6, 12 and 18 for the six main cells (24 decisions) or the 12 further cells (48 decisions). The risk weight enters only through the score $J=\widehat\E\,G-\lambda\,\widehat{\mathrm{sd}}\,G$, so the per-sequence mean and standard deviation were saved and every run was scored at $\lambda\in\{0,0.35,0.70\}$ afterwards. Settings with another efficacy spread follow another reference path after month 0, and they have no efficacy-known world-model comparison because efficacy is known in both of its beliefs. In all, the runs give 2{,}016 comparisons.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{The main planning tests of the submitted version over 24 decisions. The anchored shift and the regret are in units of $10^{-3}$, and the ratio is $\tilde\eta/\Delta$ for the same decision. GP values marked $^{a}$ use the top two sequences only.}\label{tab:s-main}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.6cm}rrrrrr@{}}
+\toprule
+Belief compared with the reference & First actions & Plans & Outside & Median $\tilde\eta$ & Max. ratio & Max. regret \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{GP, efficacy known, reference is the full belief}}\\
+Mean only & 0 & 0 & 0$^{a}$ & -- & 0.095$^{a}$ & 0 \\
+Epistemic only & 0 & 0 & 0$^{a}$ & -- & -- & 0 \\
+\multicolumn{7}{@{}l}{\emph{HRE, efficacy known, reference is the full belief}}\\
+Mean only & 0 & 0 & 0 & 0.021 & 0.28 & 0 \\
+Epistemic only & 0 & 0 & 0 & 0.029 & 0.071 & 0 \\
+\multicolumn{7}{@{}l}{\emph{HRE, reference has efficacy and world-model uncertainty}}\\
+Efficacy known & 1 & 3 & 4 & 2.2 & 27.5 & 0.76 \\
+Mean only & 1 & 2 & 4 & 4.2 & 22.0 & 0.64 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.78\linewidth,height=6cm,xmode=log,ymode=log,
+  xlabel={Margin of the reference belief $\Delta$},ylabel={Shift between sequences},
+  xmin=2e-4,xmax=3e-2,ymin=1e-6,ymax=0.3,grid=major,grid style={gray!20},
+  tick label style={font=\scriptsize},label style={font=\small},
+  legend style={font=\scriptsize,at={(0.5,-0.25)},anchor=north,legend columns=2,/tikz/every even column/.append style={column sep=8pt}}]
+\addplot[domain=2e-4:3e-2,thick,black] {x};
+\addlegendentry{stability boundary $\tilde\eta=\Delta$}
+\addplot[only marks,mark=*,mark size=1.6pt,color={rgb,255:red,37;green,125;blue,224}] coordinates {
+ (0.001745,3.38e-05) (0.000774,1.03e-05) (0.001280,5.07e-05) (0.001132,1.15e-05) (0.015080,2.75e-05) (0.021022,2.18e-06) (0.009867,1.43e-04) (0.001425,1.36e-04) (0.004523,1.40e-05) (0.015338,4.84e-06) (0.008178,5.77e-05) (0.001888,3.04e-06) (0.008252,2.41e-05) (0.008242,5.20e-05) (0.008219,6.14e-06) (0.008214,2.71e-05) (0.001677,5.34e-05) (0.011105,1.47e-05) (0.008294,8.31e-06) (0.008184,6.30e-06) (0.015035,9.43e-06) (0.015176,2.79e-06) (0.001720,3.59e-05) (0.015078,2.53e-05)};
+\addlegendentry{GP, mean only (top two)}
+\addplot[only marks,mark=triangle*,mark size=2pt,color={rgb,255:red,244;green,114;blue,48}] coordinates {
+ (0.001727,3.23e-05) (0.000757,5.51e-06) (0.001225,2.24e-05) (0.001146,4.19e-05) (0.015051,2.01e-05) (0.021040,1.10e-05) (0.009990,1.96e-04) (0.001448,4.03e-04) (0.015046,1.52e-05) (0.015182,1.73e-05) (0.001690,1.62e-05) (0.015104,1.71e-05) (0.001704,6.82e-05) (0.011095,1.03e-05) (0.008236,1.85e-06) (0.008196,1.77e-06) (0.004501,6.12e-05) (0.015367,1.71e-04) (0.008251,2.04e-05) (0.001961,4.72e-05) (0.008010,3.68e-04) (0.008012,1.98e-04) (0.008126,2.71e-04) (0.008207,7.74e-06)};
+\addlegendentry{HRE, mean only}
+\addplot[only marks,mark=square*,mark size=1.5pt,color={rgb,255:red,0;green,184;blue,148}] coordinates {
+ (0.000249,0.00685) (0.007592,0.00364) (0.008325,0.000521) (0.008518,0.000951) (0.010958,0.00595) (0.021275,0.000561) (0.009848,0.00444) (0.003123,0.00242) (0.011087,0.00568) (0.015504,0.000986) (0.000639,0.00233) (0.011084,0.172) (0.000756,0.0106) (0.009074,0.00322) (0.008588,0.00108) (0.008484,0.000889) (0.002154,0.0111) (0.015380,0.00333) (0.008337,0.000383) (0.002475,0.00213) (0.008158,0.000197) (0.008304,0.000639) (0.007968,0.000445) (0.008496,0.000848)};
+\addlegendentry{HRE, efficacy known}
+\end{axis}
+\end{tikzpicture}
+\caption{Margin against shift for the 24 decisions of the main setting (the former Fig.~2). Circles are the GP's change of margin over the runner-up. Triangles and squares are the HRE's anchored shift over all 343 sequences, which guarantees the decision when it lies below the line. World-model uncertainty stays two or more orders of magnitude below the margins, while efficacy uncertainty crosses the line in the decisions with the smallest margins.}\label{fig:s-margin}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=3 by 1,horizontal sep=8mm,y descriptions at=edge left},
+  width=0.355\linewidth,height=5.2cm,xmode=log,ymode=log,xmin=2e-5,xmax=4e-2,ymin=1e-7,ymax=0.5,
+  grid=major,grid style={gray!20},tick label style={font=\scriptsize},label style={font=\small},title style={font=\small},
+  xlabel={Margin $\Delta$}]
+\nextgroupplot[title={World model, efficacy known},ylabel={$\max_a\{\eta(a)-\eta(a_P)\}$}]
+\addplot[domain=2e-5:4e-2,thick,black] {x};
+\addplot[only marks,mark=*,mark size=1pt,opacity=0.6,color={rgb,255:red,37;green,125;blue,224}] table[x=x,y=y] {tables/scatter_c1_kept.dat};
+\nextgroupplot[title={Efficacy}]
+\addplot[domain=2e-5:4e-2,thick,black] {x};
+\addplot[only marks,mark=*,mark size=1pt,opacity=0.6,color={rgb,255:red,37;green,125;blue,224}] table[x=x,y=y] {tables/scatter_c2_kept.dat};
+\addplot[only marks,mark=triangle*,mark size=2.2pt,color={rgb,255:red,244;green,114;blue,48}] table[x=x,y=y] {tables/scatter_c2_changed.dat};
+\nextgroupplot[title={World model, efficacy uncertain}]
+\addplot[domain=2e-5:4e-2,thick,black] {x};
+\addplot[only marks,mark=*,mark size=1pt,opacity=0.6,color={rgb,255:red,37;green,125;blue,224}] table[x=x,y=y] {tables/scatter_c3_kept.dat};
+\addplot[only marks,mark=triangle*,mark size=2.2pt,color={rgb,255:red,244;green,114;blue,48}] table[x=x,y=y] {tables/scatter_c3_changed.dat};
+\end{groupplot}
+\end{tikzpicture}
+\caption{All 2{,}016 comparisons of the robustness runs, over every setting and $\lambda\in\{0,0.35,0.70\}$. Blue circles kept their plan and orange triangles changed it. The line is the bound of Lemma~1, and a decision below it cannot change. No decision changed below the line, and with efficacy known (left) no world-model shift reached the line. Shifts below $10^{-7}$ are drawn at $10^{-7}$.}\label{fig:s-scatter}
+\end{figure}
+
+\paragraph{Full sensitivity tables.} Tables~\ref{tab:s-sens1} to \ref{tab:s-sens3} give every setting and risk weight for the three comparisons. ``First'' and ``plans'' count changed first actions and changed three-step plans, ``outside'' counts decisions with $\max_a\{\eta(a)-\eta(a_P)\}\ge\Delta_P$, $\tilde\eta$ is the median anchored shift, the ratio is the largest $\tilde\eta/\Delta$ and the regret is the largest regret of the reference decision judged under the other belief. Paper Table~2 condenses these tables.
+
+\begin{table}[p]
+\centering\small
+\caption{World-model uncertainty with efficacy known (mean only against the full belief).}\label{tab:s-sens1}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Setting & $\lambda$ & $n$ & First & Plans & Outside & Median $\tilde\eta$ & Max. ratio & Max. regret \\
+\midrule
+\tabin{tables/tab_sens1.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[p]
+\centering\small
+\caption{Efficacy uncertainty (efficacy known against uncertain, full world-model belief).}\label{tab:s-sens2}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Setting & $\lambda$ & $n$ & First & Plans & Outside & Median $\tilde\eta$ & Max. ratio & Max. regret \\
+\midrule
+\tabin{tables/tab_sens2.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[p]
+\centering\small
+\caption{World-model uncertainty with efficacy uncertain (mean only against the full belief).}\label{tab:s-sens3}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Setting & $\lambda$ & $n$ & First & Plans & Outside & Median $\tilde\eta$ & Max. ratio & Max. regret \\
+\midrule
+\tabin{tables/tab_sens3.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{2pt}\caption{Every changed plan at the risk weight of the runs ($\lambda=0.35$). Sequences give the actions at months 0, 6 and 12 of the plan, with R for rewetting, S for stabilisation, M for \emph{Sphagnum}, $\tfrac12$ or 1 for the dose and -- for no action. The reference is the belief with uncertain efficacy and the full world model, except in the world-model comparison with efficacy known, where it is the full belief with efficacy known. WM stands for world model.}\label{tab:s-changed}
+\begin{tabular}{@{}lllllllrrr@{}}
+\toprule
+Setting & Cell & Month & Comparison & Reference & Other & First & $\Delta$ & Ratio & Regret \\
+\midrule
+\tabin{tables/tab_changed.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:s-changed} lists every changed plan at $\lambda=0.35$. Across all settings at this risk weight, five distinct first actions were changed by efficacy uncertainty. In three, uncertain efficacy halved the dose of the same treatment (full to half-dose rewetting at E400000\_N435000 in month 0 and at E402000\_N370000 in month 6, and full to half-dose stabilisation at E430000\_N368000 in month 6), and in two it replaced stabilisation by rewetting at the same full dose (E430000\_N368000 in month 0 and, with spread 0.45, E410000\_N372000 in month 0). Every changed decision, at any risk weight, had a margin below $6.3\times10^{-3}$ and lay outside the bound. The change at E400000\_N435000 recurs on the second particle panel, at 512 particles and under state-dependent effects but not on the third panel, so it is a near-tie rather than a robust preference.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Monte Carlo agreement with the main run (2{,}048 particles, first panel) for each belief at $\lambda=0.35$, with the median margin of the main run and of the other run.}\label{tab:s-mc}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Run & Belief & First agree & Plans agree & Median $\Delta$, main & Median $\Delta$, other \\
+\midrule
+\tabin{tables/tab_mc.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Planner gain and a learned policy.} For context, the wider project measured what the planner gains with the GP as world model. Over a 36-month evaluation on 12 cells, the planner raised the objective over no action by 0.073 (95\% cell-bootstrap interval 0.047 to 0.102) under the central prior and by 0.112 under an optimistic prior, and the gain vanished under a pessimistic prior. A discrete soft actor--critic agent \cite{haarnoja2018sac,christodoulou2019discretesac} trained in the same simulator for 25{,}000 decisions stayed between 0.066 and 0.082 below the planner on six held-out cells. These figures depend on the same engineering priors as every planning result and were not repeated with the HRE.
+
+\section{Reproducibility}\label{sec:s-repro}
+
+\paragraph{Seeds.} The HRE and the MLP ensemble use seeds 0, 1 and 2, the planner uses the base seed 20260817 with stable per-cell and per-decision seeds derived from it, and the cell bootstrap uses 2{,}000 resamples with seed 0. No experiment uses more than three seeds.
+
+\paragraph{Hardware and run times.} Model training, the bootstrap and the matched timing ran on four threads of a Linux x86\_64 container with Python 3.13 and PyTorch 2.15. The planner tests ran on a laptop with an Apple M3 Pro under PyTorch 2.15 with MPS available. The first world-model test and the efficacy test (72 planner calls each) took 39 and 52 minutes on the laptop CPU. The nine robustness runs (912 planner calls, median 40\,s each) took 5 hours on two parallel lanes. One decision scores four beliefs in about 160\,s, which is why the HRE, not the SVGP, made these runs feasible on a laptop.
+
+\paragraph{Code and data.} The repository holds the HRE code, the planner wrappers, every result file used here and the script that builds these tables. The planner wrappers call the wider project's simulator and planner, which are needed to rerun the planning tests. The README maps every table and figure of the paper and of this supplement to the script and result file that produce it.
+
+\paragraph{Related work by the author.} Gaussian-process emulation of environmental simulators and deep GPs for spatio-temporal environmental data, which motivated the comparison with a GP world model, are described in \cite{oyebamiji2017emulation,oyebamiji2025dgp}.
+
+\clearpage
+\bibliographystyle{splncs04}
+\bibliography{../../refs}
+\end{document}

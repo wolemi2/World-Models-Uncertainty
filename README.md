@@ -1,6 +1,6 @@
 # When Does a World Model's Uncertainty Change the Plan?
 
-Code, results and online supplement for the ISNN 2027 paper
+Code, results and online supplement for the ISNN 2027 paper. Repository: https://github.com/wolemi2/World-Models-Uncertainty
 
 > O. K. Oyebamiji. When Does a World Model's Uncertainty Change the Plan? A Compact Neural Ensemble for Peatland Restoration. In *Advances in Neural Networks, ISNN 2027*, Lecture Notes in Computer Science. Springer, 2027.
 
@@ -14,6 +14,15 @@ The repository holds the heteroscedastic residual ensemble (HRE), the wrappers t
 | `analysis/` | The cell bootstrap, the matched SVGP timing, the prediction dumps and the script that builds every supplement table |
 | `results/` | Fitted HRE weights (`hre_bundle.pt`, 28,680 parameters) and all outputs used in the paper and the supplement |
 | `supplement/` | The supplement PDF, its LaTeX source and the generated tables |
+| `simulator/` | The intervention simulator, planner and fitted SVGP checkpoints that the planner tests call |
+
+## Result files
+
+The saved results are distributed as `results.zip` (127 files). Unzip it at the repository root to create the `results/` folder that the commands below expect.
+
+```bash
+unzip results.zip
+```
 
 ## Installation
 
@@ -43,7 +52,7 @@ On four CPU threads this takes about 0.4 s and 1.2 s per step.
 
 ## Full reproduction
 
-The forecasting experiments need the processed monthly panel (2,422 one-kilometre peat cells, January 2018 to December 2025), and the planner tests also need the wider project's intervention simulator and planner, which the wrappers import from the folder given by `--project-root` or `PROJECT_ROOT`. These components are distributed separately (see *Data and simulator* below).
+The forecasting experiments need the processed monthly panel (2,422 one-kilometer peat cells, January 2018 to December 2025), and the planner tests also need the wider project's intervention simulator and planner, which the wrappers import from the folder given by `--project-root` or `PROJECT_ROOT`. Both are included (see *Data and simulator* below).
 
 | Paper item | Command | Output |
 |---|---|---|
@@ -67,7 +76,11 @@ Model training, the bootstrap and the matched timing ran on four threads of a Li
 
 ## Data and simulator
 
-The panel is built from Sentinel-2 surface reflectance, Sentinel-1 backscatter, HadUK-Grid monthly rainfall and temperature, and static peat-depth, bare-peat, drainage and terrain layers. The intervention effects in the simulator are engineering priors, not estimates from monitored sites, and every planning result is conditional on them. The priors are listed in `results/supp_inputs/action_contract_v1.json` and in supplement Table S2.
+The `simulator/` folder holds the wider project's intervention simulator, exhaustive planner, frozen cohort files and the 21 fitted SVGP checkpoints that the planner tests call (see `simulator/README.md`). Running a reduced planner test from this folder reproduces the original scores exactly.
+
+The processed monthly panel (2,422 cells, January 2018 to December 2025) and the transition tables are in the release asset `peat_panel_data_v1.zip` (187 MB). Unzip it inside `simulator/` and set `PROJECT_ROOT` to that folder. The panel is derived from Copernicus Sentinel-1 and Sentinel-2 data, HadUK-Grid monthly rainfall and temperature, and static peat-depth, bare-peat, drainage and terrain layers; each source keeps its own license.
+
+The intervention effects in the simulator are engineering priors, not estimates from monitored sites, and every planning result is conditional on them. The priors are listed in `simulator/peat_sim_action_contract_v1.json` and in supplement Table S2.
 
 ## Citation
 
@@ -76,10 +89,10 @@ Please cite the paper above. Related work by the author on emulation and deep Ga
 - O. K. Oyebamiji, D. J. Wilkinson, P. G. Jayathilake, T. P. Curtis, S. P. Rushton, B. Li and P. Gupta. Gaussian process emulation of an individual-based model simulation of microbial communities. *Journal of Computational Science* 22, 69–84 (2017). https://doi.org/10.1016/j.jocs.2017.08.006
 - O. Oyebamiji, D. Dissanayake and M. Cavus. Enhancing uncertainty estimation with deep Gaussian processes. In *Proceedings of the UK AI Conference 2024*, Proceedings of Machine Learning Research 295, 26–42 (2025).
 
-## Licence
+## License
 
-Released under the MIT licence (see `LICENSE`).
+Released under the MIT license (see `LICENSE`).
 
-## Acknowledgements
+## Acknowledgments
 
 This work was supported by a DeepMind Fellowship (awarded in 2023). The computations described here were performed using the University of Birmingham's BlueBEAR HPC service (http://www.birmingham.ac.uk/bear).

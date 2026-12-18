@@ -1,0 +1,26 @@
+{
+ "particles": 256,
+ "seed": 20261126,
+ "linear": {
+  "h18_variance_scale": [
+   0.4292,
+   0.42,
+   0.4988,
+   0.4106,
+   0.4077,
+   0.5444
+  ],
+  "share_of_radar_gaussian_draws_nonpositive": 0.02544669557416268
+ },
+ "lognormal": {
+  "h18_variance_scale": [
+   0.5396,
+   0.5867,
+   1.4377,
+   0.5204,
+   0.5357,
+   0.9171
+  ],
+  "share_of_radar_gaussian_draws_nonpositive": 0.009756799076289208
+ }
+}

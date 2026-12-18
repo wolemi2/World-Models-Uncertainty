@@ -1,6 +1,6 @@
 """Does the HRE's uncertainty change the plan? A replication of the project's Q1 test with the HRE.
 
-The procedure follows run_bsure_final_questions_closure_20260817.py (subcommand q1) line by line,
+The procedure follows run_peat_sim_final_questions_closure_20260817.py (subcommand q1) line by line,
 with the planner's world model replaced by the HRE. Six frozen cells, decisions at months 0, 6, 12
 and 18 (24 contexts), exact 343-sequence search over 18 months, 2,048 particles, central and
 deterministic intervention response, zero process and efficacy draws, risk weight 0.35, and the
@@ -102,8 +102,8 @@ def main():
     a = parse()
     root = a.project_root.resolve()
     sys.path.insert(0, str(root))
-    os.environ["BSURE_PROJECT_ROOT"] = str(root)
-    import bsure_closure_common as C  # noqa: E402
+    os.environ["PEAT_SIM_ROOT"] = str(root)
+    import peat_sim_closure_common as C  # noqa: E402
 
     out = a.out.resolve(); cache = out / "cells"; cache.mkdir(parents=True, exist_ok=True)
     C.configure(a.seed, a.threads)

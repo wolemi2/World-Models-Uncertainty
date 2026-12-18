@@ -57,8 +57,8 @@ def main():
     a = parse()
     root = a.project_root.resolve()
     sys.path.insert(0, str(root))
-    os.environ["BSURE_PROJECT_ROOT"] = str(root)
-    import bsure_closure_common as C  # noqa: E402
+    os.environ["PEAT_SIM_ROOT"] = str(root)
+    import peat_sim_closure_common as C  # noqa: E402
 
     out = a.out.resolve(); cache = out / "cells"; cache.mkdir(parents=True, exist_ok=True)
     C.configure(a.seed, a.threads)

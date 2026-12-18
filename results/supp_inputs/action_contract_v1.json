@@ -1,0 +1,266 @@
+{
+  "contract_version": "2026-08-03-bsure-action-contract-v1",
+  "status": "ENGINEERING_PRIORS_FOR_FIRST_MBRL_DEMONSTRATION_NOT_CAUSAL_EFFECT_ESTIMATES",
+  "scientific_scope": {
+    "observational_model_role": "Frozen observational transition model f_obs(s_t, forcing_t, static_context). It is not described as untreated natural dynamics.",
+    "intervention_model_role": "Bounded, uncertainty-aware perturbation g(a_t, s_t, action_age, dose) used for simulator falsification and first MPC/CEM planning run.",
+    "moor_mapping_role": "Action identity, subtype, timing, dose structure and sequencing only; not direct causal magnitude calibration.",
+    "effect_prior_units": "Fractions of the empirical 2018-2022 state-target standard deviation at full dose.",
+    "cost_units": "Abstract normalized budget units, not GBP.",
+    "first_mbrl_enabled_actions": [0, 1, 2, 3],
+    "scenario_only_actions": [6, 7],
+    "disabled_actions": [4, 5, 8]
+  },
+  "state": {
+    "dynamic": [
+      "ndvi",
+      "ndwi",
+      "vv_asc_linear",
+      "vh_asc_linear",
+      "vv_desc_linear",
+      "vh_desc_linear"
+    ],
+    "forcing": ["rainfall_mm", "temperature_c"],
+    "static_context": [
+      "peat_depth_cm",
+      "bare_peat_fraction",
+      "drainage_fraction",
+      "slope_deg",
+      "elevation_m"
+    ],
+    "latent": [
+      "hydrological_recovery",
+      "surface_stability",
+      "vegetation_establishment",
+      "sphagnum_establishment",
+      "vegetation_dominance",
+      "vascular_diversity"
+    ]
+  },
+  "semantic_overrides": [
+    {
+      "rule": "activity=cutting and activity_type in {heather, cotton grass, molinia/purple moor grass}",
+      "class": "X_VEGETATION_MANAGEMENT",
+      "subtype": "dominant_vegetation_cutting"
+    },
+    {
+      "rule": "outcome=protecting habitat (access related) and activity=access furniture",
+      "class": "X_ACCESS_CONTEXT",
+      "subtype": "access_furniture"
+    },
+    {
+      "rule": "outcome/activity indicates fire break cutting",
+      "class": "X_FIRE_CONTEXT",
+      "subtype": "firebreak_cutting"
+    }
+  ],
+  "prior_scenarios": {
+    "low": {
+      "effect_multiplier": 0.55,
+      "intervention_efficacy_sd": 0.45,
+      "process_noise_multiplier": 1.15
+    },
+    "central": {
+      "effect_multiplier": 1.0,
+      "intervention_efficacy_sd": 0.30,
+      "process_noise_multiplier": 1.0
+    },
+    "high": {
+      "effect_multiplier": 1.45,
+      "intervention_efficacy_sd": 0.25,
+      "process_noise_multiplier": 0.90
+    }
+  },
+  "reward": {
+    "discount": 0.985,
+    "state_change_weights": {
+      "ndvi": 0.18,
+      "ndwi": 0.22,
+      "hydrological_recovery": 0.20,
+      "surface_stability": 0.16,
+      "vegetation_establishment": 0.10,
+      "sphagnum_establishment": 0.10,
+      "vascular_diversity": 0.04
+    },
+    "action_cost_weight": 0.45,
+    "invalid_action_penalty": 0.35,
+    "state_clipping_penalty": 0.04,
+    "terminal_health_weight": 1.0
+  },
+  "action_catalogue": {
+    "0": {
+      "name": "no_intervention",
+      "enabled": true,
+      "base_cost": 0.0,
+      "cooldown_months": 0,
+      "preconditions": {},
+      "effect_curve": {
+        "delay_months": 0,
+        "rise_months": 1,
+        "plateau_months": 0,
+        "decay_months": null
+      },
+      "peak_effect_sd": {},
+      "latent_peak_changes": {}
+    },
+    "1": {
+      "name": "rewetting_hydrological_restoration",
+      "enabled": true,
+      "subtypes": [
+        "channel_or_gully_blocking",
+        "surface_bunding",
+        "leaky_or_nfm_structure"
+      ],
+      "materials": ["peat", "stone", "timber", "plastic", "coir", "heather_bale", "unspecified"],
+      "base_cost": 0.16,
+      "cooldown_months": 24,
+      "preconditions": {
+        "max_hydrological_recovery": 0.92,
+        "minimum_drainage_fraction_or_low_recovery": true
+      },
+      "effect_curve": {
+        "delay_months": 0,
+        "rise_months": 12,
+        "plateau_months": 60,
+        "decay_months": 120
+      },
+      "peak_effect_sd": {
+        "ndvi": 0.05,
+        "ndwi": 0.12,
+        "vv_asc_linear": 0.01,
+        "vh_asc_linear": 0.01,
+        "vv_desc_linear": 0.01,
+        "vh_desc_linear": 0.01
+      },
+      "latent_peak_changes": {
+        "hydrological_recovery": 0.45,
+        "surface_stability": 0.08
+      }
+    },
+    "2": {
+      "name": "bare_peat_stabilisation_and_initial_revegetation",
+      "enabled": true,
+      "subtypes": ["brash_spreading", "geo_textile", "reprofiling", "lime_seed_fertiliser"],
+      "base_cost": 0.19,
+      "cooldown_months": 18,
+      "preconditions": {
+        "max_surface_stability": 0.95,
+        "minimum_bare_peat_fraction_or_low_stability": true
+      },
+      "effect_curve": {
+        "delay_months": 1,
+        "rise_months": 24,
+        "plateau_months": 72,
+        "decay_months": 144
+      },
+      "peak_effect_sd": {
+        "ndvi": 0.14,
+        "ndwi": 0.05,
+        "vv_asc_linear": 0.01,
+        "vh_asc_linear": 0.01,
+        "vv_desc_linear": 0.01,
+        "vh_desc_linear": 0.01
+      },
+      "latent_peak_changes": {
+        "surface_stability": 0.55,
+        "vegetation_establishment": 0.40,
+        "hydrological_recovery": 0.05
+      }
+    },
+    "3": {
+      "name": "sphagnum_reintroduction",
+      "enabled": true,
+      "subtypes": ["propagated_plug", "propagule", "hummock_or_translocation", "unspecified"],
+      "base_cost": 0.13,
+      "cooldown_months": 24,
+      "preconditions": {
+        "minimum_surface_stability": 0.55,
+        "minimum_hydrological_recovery": 0.40,
+        "minimum_vegetation_establishment": 0.35,
+        "max_sphagnum_establishment": 0.90
+      },
+      "effect_curve": {
+        "delay_months": 6,
+        "rise_months": 30,
+        "plateau_months": 96,
+        "decay_months": 180
+      },
+      "peak_effect_sd": {
+        "ndvi": 0.08,
+        "ndwi": 0.07,
+        "vv_asc_linear": 0.01,
+        "vh_asc_linear": 0.01,
+        "vv_desc_linear": 0.01,
+        "vh_desc_linear": 0.01
+      },
+      "latent_peak_changes": {
+        "sphagnum_establishment": 0.55,
+        "hydrological_recovery": 0.08,
+        "vegetation_establishment": 0.08
+      }
+    },
+    "4": {
+      "name": "grazing_pressure_reduction",
+      "enabled": false,
+      "scenario_only": true,
+      "base_cost": 0.09,
+      "cooldown_months": 24,
+      "reason_disabled": "Fencing demonstrates implementation context but does not identify a defensible response magnitude in the current state space.",
+      "effect_curve": {"delay_months": 3, "rise_months": 24, "plateau_months": 96, "decay_months": 180},
+      "peak_effect_sd": {},
+      "latent_peak_changes": {}
+    },
+    "5": {
+      "name": "woodland_creation",
+      "enabled": false,
+      "prohibited": true,
+      "reason_disabled": "Deferred/constraint-only on peatland cells."
+    },
+    "6": {
+      "name": "dominant_or_invasive_vegetation_management",
+      "enabled": false,
+      "scenario_only": true,
+      "subtypes": ["heather_cutting", "molinia_cutting", "cottongrass_cutting", "bracken_control", "rhododendron_control"],
+      "base_cost": 0.09,
+      "cooldown_months": 12,
+      "preconditions": {"minimum_vegetation_dominance": 0.35},
+      "effect_curve": {"delay_months": 0, "rise_months": 18, "plateau_months": 48, "decay_months": 96},
+      "peak_effect_sd": {"ndvi": 0.02, "ndwi": 0.01},
+      "latent_peak_changes": {"vegetation_dominance": -0.50, "vascular_diversity": 0.15}
+    },
+    "7": {
+      "name": "vascular_plant_diversification",
+      "enabled": false,
+      "scenario_only": true,
+      "subtypes": ["vascular_plug_planting", "seed_into_sward", "mixed_bog_species", "scrape_assisted_diversification"],
+      "base_cost": 0.11,
+      "cooldown_months": 18,
+      "preconditions": {
+        "minimum_surface_stability": 0.60,
+        "minimum_vegetation_establishment": 0.45
+      },
+      "effect_curve": {"delay_months": 3, "rise_months": 30, "plateau_months": 96, "decay_months": 180},
+      "peak_effect_sd": {"ndvi": 0.05, "ndwi": 0.02},
+      "latent_peak_changes": {"vascular_diversity": 0.45, "vegetation_establishment": 0.08}
+    },
+    "8": {
+      "name": "forest_to_bog_restoration",
+      "enabled": false,
+      "scenario_only": true,
+      "reason_disabled": "Requires a reliable woodland/scrub state and combined tree-removal plus hydrological-repair mechanism."
+    }
+  },
+  "first_run_action_doses": {
+    "0": [0.0],
+    "1": [0.5, 1.0],
+    "2": [0.5, 1.0],
+    "3": [0.5, 1.0]
+  },
+  "falsification_gates": {
+    "no_op_absolute_tolerance": 1e-10,
+    "zero_dose_absolute_tolerance": 1e-10,
+    "maximum_clip_fraction": 0.01,
+    "maximum_absolute_action_offset_sd": 0.40,
+    "minimum_valid_mpc_sequences": 1
+  }
+}

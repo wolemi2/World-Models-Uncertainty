@@ -1,0 +1,81 @@
+{
+ "rows": {
+  "year_2022": 25985,
+  "year_2023": 25029,
+  "year_2024": 24273,
+  "year_2025": 26505,
+  "later_warm": 20516,
+  "later_cool": 12027,
+  "later_wet": 18962,
+  "later_dry": 16481,
+  "later_moderate": 5124
+ },
+ "train_rows": 68912,
+ "device": "cpu",
+ "ridge_alphas": [
+  10000.0,
+  1000.0,
+  30000.0,
+  10000.0,
+  10000.0,
+  30000.0
+ ],
+ "cost": {
+  "mlp_ensemble": {
+   "train_seconds_per_seed": 4.804735096666661,
+   "params_per_member": 26246,
+   "members": 3,
+   "params_total": 78738,
+   "epochs": [
+    50,
+    18,
+    26
+   ],
+   "calibration_factors": [
+    1.541,
+    2.219,
+    2.312,
+    2.323,
+    3.852,
+    3.936
+   ],
+   "latency_step_all_targets_s": 0.09811970999999176
+  },
+  "hre": {
+   "train_seconds_per_seed": 4.564248066333353,
+   "params_per_member": 9420,
+   "members": 3,
+   "params_total": 28680,
+   "epochs": [
+    [
+     11,
+     53
+    ],
+    [
+     12,
+     25
+    ],
+    [
+     36,
+     13
+    ]
+   ],
+   "calibration_factors": [
+    0.697,
+    0.946,
+    0.712,
+    0.772,
+    1.049,
+    0.845
+   ],
+   "latency_step_all_targets_s": 0.058745840999961274
+  }
+ },
+ "hre_config": {
+  "h": 64,
+  "lr": 0.0003,
+  "beta": 0.0,
+  "wd": 0.0001,
+  "two_stage": true
+ }
+}

@@ -1,0 +1,160 @@
+{
+ "status": "COMPLETE",
+ "config": {
+  "panel": 0,
+  "particles": 2048,
+  "efficacy_sd": null,
+  "state_kappa": 0.0,
+  "risk_aversion_run": 0.35,
+  "beliefs": [
+   "full_known",
+   "mean_known",
+   "full_unc",
+   "mean_unc"
+  ],
+  "cells": [
+   "E416000_N374000",
+   "E396000_N360000",
+   "E399000_N407000",
+   "E413000_N374000",
+   "E402000_N370000",
+   "E430000_N368000",
+   "E409000_N396000",
+   "E428000_N393000",
+   "E426000_N368000",
+   "E423000_N381000",
+   "E419000_N372000",
+   "E414000_N373000"
+  ],
+  "seed": 20260817
+ },
+ "bundle_params": 28680,
+ "summary": [
+  {
+   "lambda": 0.0,
+   "comparison": "full_known_vs_full_unc",
+   "decisions": 48,
+   "first_actions_changed": 2,
+   "sequences_changed": 2,
+   "bound_fails": 12,
+   "median_shift": 0.0013558623885712578,
+   "max_shift": 0.1451808447394035,
+   "median_margin": 0.01089744698221709,
+   "max_ratio": 67.06490370433261,
+   "max_regret": 0.004105916548649391
+  },
+  {
+   "lambda": 0.0,
+   "comparison": "mean_known_vs_full_known",
+   "decisions": 48,
+   "first_actions_changed": 0,
+   "sequences_changed": 0,
+   "bound_fails": 0,
+   "median_shift": 3.4837518929456066e-05,
+   "max_shift": 0.0026751267090179,
+   "median_margin": 0.011656270368094634,
+   "max_ratio": 0.5062506874519874,
+   "max_regret": 0.0
+  },
+  {
+   "lambda": 0.0,
+   "comparison": "mean_unc_vs_full_unc",
+   "decisions": 48,
+   "first_actions_changed": 0,
+   "sequences_changed": 0,
+   "bound_fails": 0,
+   "median_shift": 3.247256804232712e-05,
+   "max_shift": 0.0023416252741069454,
+   "median_margin": 0.01089744698221709,
+   "max_ratio": 0.6446963673298127,
+   "max_regret": 0.0
+  },
+  {
+   "lambda": 0.35,
+   "comparison": "full_known_vs_full_unc",
+   "decisions": 48,
+   "first_actions_changed": 3,
+   "sequences_changed": 5,
+   "bound_fails": 15,
+   "median_shift": 0.004554838012706577,
+   "max_shift": 0.19170710476224473,
+   "median_margin": 0.008648597276629255,
+   "max_ratio": 703.1622101535972,
+   "max_regret": 0.004139868531203683
+  },
+  {
+   "lambda": 0.35,
+   "comparison": "mean_known_vs_full_known",
+   "decisions": 48,
+   "first_actions_changed": 0,
+   "sequences_changed": 0,
+   "bound_fails": 0,
+   "median_shift": 3.950415478387592e-05,
+   "max_shift": 0.0035514778984050976,
+   "median_margin": 0.011614591136263341,
+   "max_ratio": 0.6581648326579952,
+   "max_regret": 0.0
+  },
+  {
+   "lambda": 0.35,
+   "comparison": "mean_unc_vs_full_unc",
+   "decisions": 48,
+   "first_actions_changed": 2,
+   "sequences_changed": 4,
+   "bound_fails": 10,
+   "median_shift": 0.0055245107339851884,
+   "max_shift": 0.031404916757896584,
+   "median_margin": 0.008648597276629255,
+   "max_ratio": 61.322387249776334,
+   "max_regret": 0.00104179976534996
+  },
+  {
+   "lambda": 0.7,
+   "comparison": "full_known_vs_full_unc",
+   "decisions": 48,
+   "first_actions_changed": 4,
+   "sequences_changed": 6,
+   "bound_fails": 18,
+   "median_shift": 0.006393626757171495,
+   "max_shift": 0.238233364785086,
+   "median_margin": 0.00814364868020577,
+   "max_ratio": 1388.1396972815546,
+   "max_regret": 0.004173820513757975
+  },
+  {
+   "lambda": 0.7,
+   "comparison": "mean_known_vs_full_known",
+   "decisions": 48,
+   "first_actions_changed": 0,
+   "sequences_changed": 0,
+   "bound_fails": 0,
+   "median_shift": 4.0695398104834135e-05,
+   "max_shift": 0.004427829087792268,
+   "median_margin": 0.011572911904432048,
+   "max_ratio": 0.8117605214125886,
+   "max_regret": 0.0
+  },
+  {
+   "lambda": 0.7,
+   "comparison": "mean_unc_vs_full_unc",
+   "decisions": 48,
+   "first_actions_changed": 3,
+   "sequences_changed": 4,
+   "bound_fails": 21,
+   "median_shift": 0.010958841997942979,
+   "max_shift": 0.06274264764043913,
+   "median_margin": 0.00814364868020577,
+   "max_ratio": 109.6039105157409,
+   "max_regret": 0.008386775019090686
+  }
+ ],
+ "elapsed_seconds": 7613.5,
+ "hre_device": "cpu",
+ "threads": 5,
+ "machine": {
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "processor": "arm",
+  "python": "3.12.12",
+  "torch": "2.15.0"
+ }
+}

@@ -1,0 +1,154 @@
+{
+ "status": "COMPLETE",
+ "config": {
+  "panel": 2,
+  "particles": 2048,
+  "efficacy_sd": null,
+  "state_kappa": 0.0,
+  "risk_aversion_run": 0.35,
+  "beliefs": [
+   "full_known",
+   "mean_known",
+   "full_unc",
+   "mean_unc"
+  ],
+  "cells": [
+   "E400000_N435000",
+   "E410000_N358000",
+   "E431000_N369000",
+   "E415000_N440000",
+   "E410000_N372000",
+   "E413000_N360000"
+  ],
+  "seed": 20260817
+ },
+ "bundle_params": 28680,
+ "summary": [
+  {
+   "lambda": 0.0,
+   "comparison": "full_known_vs_full_unc",
+   "decisions": 24,
+   "first_actions_changed": 1,
+   "sequences_changed": 2,
+   "bound_fails": 6,
+   "median_shift": 0.0012022931092447314,
+   "max_shift": 0.12789517794901573,
+   "median_margin": 0.008157150476488434,
+   "max_ratio": 38.257925136173554,
+   "max_regret": 0.0006457599994207364
+  },
+  {
+   "lambda": 0.0,
+   "comparison": "mean_known_vs_full_known",
+   "decisions": 24,
+   "first_actions_changed": 0,
+   "sequences_changed": 0,
+   "bound_fails": 0,
+   "median_shift": 2.3277574640212517e-05,
+   "max_shift": 0.00047664413317183296,
+   "median_margin": 0.00820208169750164,
+   "max_ratio": 0.32301421537070113,
+   "max_regret": 0.0
+  },
+  {
+   "lambda": 0.0,
+   "comparison": "mean_unc_vs_full_unc",
+   "decisions": 24,
+   "first_actions_changed": 0,
+   "sequences_changed": 0,
+   "bound_fails": 0,
+   "median_shift": 2.5670134050512217e-05,
+   "max_shift": 0.000471060125333711,
+   "median_margin": 0.008157150476488434,
+   "max_ratio": 0.16139706737575968,
+   "max_regret": 0.0
+  },
+  {
+   "lambda": 0.35,
+   "comparison": "full_known_vs_full_unc",
+   "decisions": 24,
+   "first_actions_changed": 0,
+   "sequences_changed": 2,
+   "bound_fails": 7,
+   "median_shift": 0.0025170114153393874,
+   "max_shift": 0.16827988290785822,
+   "median_margin": 0.008206043618359388,
+   "max_ratio": 21.00159041911602,
+   "max_regret": 0.0007006805579328201
+  },
+  {
+   "lambda": 0.35,
+   "comparison": "mean_known_vs_full_known",
+   "decisions": 24,
+   "first_actions_changed": 0,
+   "sequences_changed": 0,
+   "bound_fails": 0,
+   "median_shift": 2.9845563978385392e-05,
+   "max_shift": 0.000498312771515963,
+   "median_margin": 0.008198398593843553,
+   "max_ratio": 0.33879628274559,
+   "max_regret": 0.0
+  },
+  {
+   "lambda": 0.35,
+   "comparison": "mean_unc_vs_full_unc",
+   "decisions": 24,
+   "first_actions_changed": 0,
+   "sequences_changed": 1,
+   "bound_fails": 4,
+   "median_shift": 0.0041527429992916365,
+   "max_shift": 0.008865491756237753,
+   "median_margin": 0.008206043618359388,
+   "max_ratio": 14.131177935395792,
+   "max_regret": 0.00060011450106634
+  },
+  {
+   "lambda": 0.7,
+   "comparison": "full_known_vs_full_unc",
+   "decisions": 24,
+   "first_actions_changed": 0,
+   "sequences_changed": 2,
+   "bound_fails": 8,
+   "median_shift": 0.0034311766037867855,
+   "max_shift": 0.20866458786670072,
+   "median_margin": 0.008099242533839063,
+   "max_ratio": 43.49918525615443,
+   "max_regret": 0.002912686345419746
+  },
+  {
+   "lambda": 0.7,
+   "comparison": "mean_known_vs_full_known",
+   "decisions": 24,
+   "first_actions_changed": 0,
+   "sequences_changed": 0,
+   "bound_fails": 0,
+   "median_shift": 3.922274861330871e-05,
+   "max_shift": 0.000519981409860093,
+   "median_margin": 0.008182534033528088,
+   "max_ratio": 0.35468127292808804,
+   "max_regret": 0.0
+  },
+  {
+   "lambda": 0.7,
+   "comparison": "mean_unc_vs_full_unc",
+   "decisions": 24,
+   "first_actions_changed": 0,
+   "sequences_changed": 0,
+   "bound_fails": 7,
+   "median_shift": 0.008489401359435295,
+   "max_shift": 0.017692573505444183,
+   "median_margin": 0.008099242533839063,
+   "max_ratio": 71.90918363865515,
+   "max_regret": 0.0
+  }
+ ],
+ "elapsed_seconds": 4117.1,
+ "hre_device": "cpu",
+ "threads": 5,
+ "machine": {
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "processor": "arm",
+  "python": "3.12.12",
+  "torch": "2.15.0"
+ }
+}

@@ -1,0 +1,115 @@
+~/.venvs/hre-peat/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+[CELL 1/6] E400000_N435000
+    month  0 full_known  action=1 dose=1.0 margin=0.001860 45.5s
+    month  0 mean_known  action=1 dose=1.0 margin=0.001861 41.7s
+    month  0 full_unc    action=1 dose=0.5 margin=0.000048 40.2s
+    month  0 mean_unc    action=1 dose=1.0 margin=0.000884 40.1s
+    month  6 full_known  action=2 dose=0.5 margin=0.010116 40.7s
+    month  6 mean_known  action=2 dose=0.5 margin=0.010115 40.2s
+    month  6 full_unc    action=2 dose=0.5 margin=0.007612 39.8s
+    month  6 mean_unc    action=2 dose=0.5 margin=0.005084 40.0s
+    month 12 full_known  action=0 dose=0.0 margin=0.008274 40.3s
+    month 12 mean_known  action=0 dose=0.0 margin=0.008286 40.0s
+    month 12 full_unc    action=0 dose=0.0 margin=0.008359 40.3s
+    month 12 mean_unc    action=0 dose=0.0 margin=0.010362 40.1s
+    month 18 full_known  action=0 dose=0.0 margin=0.008179 40.1s
+    month 18 mean_known  action=0 dose=0.0 margin=0.008183 40.0s
+    month 18 full_unc    action=0 dose=0.0 margin=0.008501 39.7s
+    month 18 mean_unc    action=0 dose=0.0 margin=0.010472 39.9s
+[CELL 2/6] E410000_N358000
+    month  0 full_known  action=2 dose=1.0 margin=0.014964 40.5s
+    month  0 mean_known  action=2 dose=1.0 margin=0.014951 40.1s
+    month  0 full_unc    action=2 dose=1.0 margin=0.010876 39.0s
+    month  0 mean_unc    action=2 dose=1.0 margin=0.008265 39.4s
+    month  6 full_known  action=0 dose=0.0 margin=0.020843 39.1s
+    month  6 mean_known  action=0 dose=0.0 margin=0.020843 39.1s
+    month  6 full_unc    action=0 dose=0.0 margin=0.021082 39.6s
+    month  6 mean_unc    action=0 dose=0.0 margin=0.022543 39.6s
+    month 12 full_known  action=0 dose=0.0 margin=0.010018 40.1s
+    month 12 mean_known  action=0 dose=0.0 margin=0.010221 39.9s
+    month 12 full_unc    action=0 dose=0.0 margin=0.009911 39.9s
+    month 12 mean_unc    action=0 dose=0.0 margin=0.013175 39.9s
+    month 18 full_known  action=0 dose=0.0 margin=0.001303 40.3s
+    month 18 mean_known  action=0 dose=0.0 margin=0.001511 40.6s
+    month 18 full_unc    action=0 dose=0.0 margin=0.003004 40.4s
+    month 18 mean_unc    action=0 dose=0.0 margin=0.006555 40.6s
+[CELL 3/6] E431000_N369000
+    month  0 full_known  action=2 dose=1.0 margin=0.014848 40.8s
+    month  0 mean_known  action=2 dose=1.0 margin=0.014825 40.3s
+    month  0 full_unc    action=2 dose=1.0 margin=0.010909 39.5s
+    month  0 mean_unc    action=2 dose=1.0 margin=0.008526 39.0s
+    month  6 full_known  action=0 dose=0.0 margin=0.014963 39.1s
+    month  6 mean_known  action=0 dose=0.0 margin=0.014934 38.8s
+    month  6 full_unc    action=0 dose=0.0 margin=0.015290 39.4s
+    month  6 mean_unc    action=0 dose=0.0 margin=0.017193 39.2s
+    month 12 full_known  action=0 dose=0.0 margin=0.001495 39.7s
+    month 12 mean_known  action=0 dose=0.0 margin=0.001483 40.1s
+    month 12 full_unc    action=0 dose=0.0 margin=0.000454 39.9s
+    month 12 mean_unc    action=0 dose=0.0 margin=0.003027 39.7s
+    month 18 full_known  action=2 dose=1.0 margin=0.015350 39.8s
+    month 18 mean_known  action=2 dose=1.0 margin=0.015383 39.7s
+    month 18 full_unc    action=2 dose=1.0 margin=0.011306 39.8s
+    month 18 mean_unc    action=2 dose=1.0 margin=0.008904 39.5s
+[CELL 4/6] E415000_N440000
+    month  0 full_known  action=1 dose=1.0 margin=0.001483 41.7s
+    month  0 mean_known  action=1 dose=1.0 margin=0.001474 41.4s
+    month  0 full_unc    action=1 dose=1.0 margin=0.000958 39.9s
+    month  0 mean_unc    action=1 dose=1.0 margin=0.000923 39.8s
+    month  6 full_known  action=2 dose=0.5 margin=0.011073 40.0s
+    month  6 mean_known  action=2 dose=0.5 margin=0.011071 40.0s
+    month  6 full_unc    action=2 dose=0.5 margin=0.009053 39.8s
+    month  6 mean_unc    action=2 dose=0.5 margin=0.006470 39.6s
+    month 12 full_known  action=0 dose=0.0 margin=0.008353 39.9s
+    month 12 mean_known  action=0 dose=0.0 margin=0.008365 39.9s
+    month 12 full_unc    action=0 dose=0.0 margin=0.008701 39.9s
+    month 12 mean_unc    action=0 dose=0.0 margin=0.010636 39.6s
+    month 18 full_known  action=0 dose=0.0 margin=0.008183 40.4s
+    month 18 mean_known  action=0 dose=0.0 margin=0.008192 39.8s
+    month 18 full_unc    action=0 dose=0.0 margin=0.008472 39.7s
+    month 18 mean_unc    action=0 dose=0.0 margin=0.010460 39.7s
+[CELL 5/6] E410000_N372000
+    month  0 full_known  action=2 dose=1.0 margin=0.004325 41.7s
+    month  0 mean_known  action=2 dose=1.0 margin=0.004420 40.9s
+    month  0 full_unc    action=2 dose=1.0 margin=0.002002 40.3s
+    month  0 mean_unc    action=2 dose=1.0 margin=0.002228 40.0s
+    month  6 full_known  action=1 dose=1.0 margin=0.015261 40.2s
+    month  6 mean_known  action=1 dose=1.0 margin=0.015285 39.4s
+    month  6 full_unc    action=1 dose=1.0 margin=0.015276 39.5s
+    month  6 mean_unc    action=1 dose=1.0 margin=0.015284 39.4s
+    month 12 full_known  action=0 dose=0.0 margin=0.008298 40.3s
+    month 12 mean_known  action=0 dose=0.0 margin=0.008312 40.2s
+    month 12 full_unc    action=0 dose=0.0 margin=0.008383 40.2s
+    month 12 mean_unc    action=0 dose=0.0 margin=0.010403 40.5s
+    month 18 full_known  action=0 dose=0.0 margin=0.001967 40.4s
+    month 18 mean_known  action=0 dose=0.0 margin=0.002004 40.4s
+    month 18 full_unc    action=0 dose=0.0 margin=0.002481 40.4s
+    month 18 mean_unc    action=0 dose=0.0 margin=0.005162 40.8s
+[CELL 6/6] E413000_N360000
+    month  0 full_known  action=0 dose=0.0 margin=0.007935 41.4s
+    month  0 mean_known  action=0 dose=0.0 margin=0.008212 40.3s
+    month  0 full_unc    action=0 dose=0.0 margin=0.008073 38.6s
+    month  0 mean_unc    action=0 dose=0.0 margin=0.010538 39.2s
+    month  6 full_known  action=0 dose=0.0 margin=0.007890 38.5s
+    month  6 mean_known  action=0 dose=0.0 margin=0.008130 39.0s
+    month  6 full_unc    action=0 dose=0.0 margin=0.008183 38.5s
+    month  6 mean_unc    action=0 dose=0.0 margin=0.010562 38.6s
+    month 12 full_known  action=0 dose=0.0 margin=0.008079 38.8s
+    month 12 mean_known  action=0 dose=0.0 margin=0.008252 38.9s
+    month 12 full_unc    action=0 dose=0.0 margin=0.007920 39.3s
+    month 12 mean_unc    action=0 dose=0.0 margin=0.010387 38.9s
+    month 18 full_known  action=0 dose=0.0 margin=0.008189 39.6s
+    month 18 mean_known  action=0 dose=0.0 margin=0.008195 39.6s
+    month 18 full_unc    action=0 dose=0.0 margin=0.008478 40.3s
+    month 18 mean_unc    action=0 dose=0.0 margin=0.010544 40.2s
+max |mean - lambda sd - stored score| at lambda=0.35: 0.000e+00
+ lambda               comparison  decisions  first_actions_changed  sequences_changed  bound_fails  median_shift  max_shift  median_margin  max_ratio  max_regret
+   0.00   full_known_vs_full_unc         24                      1                  2            3      0.000596   0.131161       0.008253  10.004332    0.000972
+   0.00 mean_known_vs_full_known         24                      0                  0            0      0.000068   0.000451       0.008235   0.301553    0.000000
+   0.00     mean_unc_vs_full_unc         24                      0                  0            0      0.000067   0.000531       0.008253   0.181005    0.000000
+   0.35   full_known_vs_full_unc         24                      1                  3            4      0.002224   0.171566       0.008428 143.466421    0.000958
+   0.35 mean_known_vs_full_known         24                      0                  0            0      0.000057   0.000507       0.008231   0.331320    0.000000
+   0.35     mean_unc_vs_full_unc         24                      1                  2            4      0.004213   0.009003       0.008428 114.476049    0.000454
+   0.70   full_known_vs_full_unc         24                      0                  2            5      0.003049   0.211971       0.008274  25.482310    0.003292
+   0.70 mean_known_vs_full_known         24                      0                  0            0      0.000052   0.000610       0.008227   0.362664    0.000000
+   0.70     mean_unc_vs_full_unc         24                      0                  0            7      0.008646   0.018032       0.008274  29.999787    0.000000

@@ -1,0 +1,22 @@
+{
+ "panel": 0,
+ "particles": 2048,
+ "efficacy_sd": null,
+ "state_kappa": 0.5,
+ "risk_aversion_run": 0.35,
+ "beliefs": [
+  "full_known",
+  "mean_known",
+  "full_unc",
+  "mean_unc"
+ ],
+ "cells": [
+  "E400000_N435000",
+  "E410000_N358000",
+  "E431000_N369000",
+  "E415000_N440000",
+  "E410000_N372000",
+  "E413000_N360000"
+ ],
+ "seed": 20260817
+}

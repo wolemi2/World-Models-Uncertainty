@@ -1,5 +1,5 @@
 {
-  "contract_version": "2026-08-03-bsure-action-contract-v1",
+  "contract_version": "2026-08-03-peat-sim-action-contract-v1",
   "status": "ENGINEERING_PRIORS_FOR_FIRST_MBRL_DEMONSTRATION_NOT_CAUSAL_EFFECT_ESTIMATES",
   "scientific_scope": {
     "observational_model_role": "Frozen observational transition model f_obs(s_t, forcing_t, static_context). It is not described as untreated natural dynamics.",

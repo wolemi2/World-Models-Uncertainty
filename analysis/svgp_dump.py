@@ -3,8 +3,8 @@ import os, sys, json
 from pathlib import Path
 import numpy as np, pandas as pd, torch
 root = Path(sys.argv[1]).resolve(); out = Path(sys.argv[2])
-sys.path.insert(0, str(root)); os.environ["BSURE_PROJECT_ROOT"] = str(root)
-import bsure_closure_common as C
+sys.path.insert(0, str(root)); os.environ["PEAT_SIM_ROOT"] = str(root)
+import peat_sim_closure_common as C
 seed = 20260817
 C.configure(seed, 4); device = torch.device("cpu")
 p22, p22args, ctx = C.load_full_ctx(root, device, threads=4, prediction_batch_size=4096)

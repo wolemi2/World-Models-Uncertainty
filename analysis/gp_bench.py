@@ -5,8 +5,8 @@ import os, sys, json, time, platform, resource
 from pathlib import Path
 import numpy as np, torch
 root = Path(sys.argv[1]).resolve(); out = Path(sys.argv[2]); thr = int(sys.argv[3]) if len(sys.argv) > 3 else 4
-sys.path.insert(0, str(root)); os.environ["BSURE_PROJECT_ROOT"] = str(root)
-import bsure_closure_common as C
+sys.path.insert(0, str(root)); os.environ["PEAT_SIM_ROOT"] = str(root)
+import peat_sim_closure_common as C
 C.configure(20260817, thr); torch.set_num_threads(thr)
 p22, _, ctx = C.load_full_ctx(root, torch.device("cpu"), threads=thr, prediction_batch_size=16384)
 repair, core, closure, addendum, paths, frame, base, full, states, forcing = C.load_modelling_stack(root, threads=thr)

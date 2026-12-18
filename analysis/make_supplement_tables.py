@@ -155,7 +155,7 @@ def cohort_table(R: Path, out: Path):
 
 def action_table(R: Path, out: Path):
     a = json.loads((R / "supp_inputs/action_contract_v1.json").read_text())
-    names = {"1": "Rewetting", "2": "Stabilisation", "3": "\\emph{Sphagnum}"}
+    names = {"1": "Rewetting", "2": "Stabilization", "3": "\\emph{Sphagnum}"}
     lat = {"hydrological_recovery": "hydrology", "surface_stability": "stability",
            "vegetation_establishment": "vegetation", "sphagnum_establishment": "\\emph{Sphagnum}"}
     rows = []

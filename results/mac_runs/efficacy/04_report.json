@@ -1,0 +1,95 @@
+{
+ "status": "COMPLETE",
+ "world_model": "HRE",
+ "bundle_params": 28680,
+ "cells": [
+  "E400000_N435000",
+  "E410000_N358000",
+  "E431000_N369000",
+  "E415000_N440000",
+  "E410000_N372000",
+  "E413000_N360000"
+ ],
+ "beliefs": {
+  "efficacy_known": {
+   "world_model_mode": "full_predictive",
+   "efficacy_uncertain": false
+  },
+  "efficacy_uncertain": {
+   "world_model_mode": "full_predictive",
+   "efficacy_uncertain": true
+  },
+  "efficacy_uncertain_wm_mean": {
+   "world_model_mode": "mean_only",
+   "efficacy_uncertain": true
+  }
+ },
+ "efficacy_law": "clip(1 + 0.30 z, 0, 2), z standard normal per particle and decision (central scenario)",
+ "summary": [
+  {
+   "comparison": "efficacy_known_vs_efficacy_uncertain",
+   "decisions": 24,
+   "first_actions_changed": 1,
+   "sequences_changed": 3,
+   "certificate_fails": 4,
+   "best_shift_mean": -0.0024318504939795835,
+   "best_shift_max": 0.0,
+   "max_anchored_shift": 0.17155052344039265,
+   "max_ratio": 27.503470914370975,
+   "max_regret": 0.000756208234094391
+  },
+  {
+   "comparison": "efficacy_uncertain_wm_mean_vs_efficacy_uncertain",
+   "decisions": 24,
+   "first_actions_changed": 1,
+   "sequences_changed": 2,
+   "certificate_fails": 4,
+   "best_shift_mean": -0.05726268620568333,
+   "best_shift_max": -0.005475617394444743,
+   "max_anchored_shift": 0.008998840002519826,
+   "max_ratio": 22.009642216995424,
+   "max_regret": 0.0006408305219249844
+  }
+ ],
+ "reference_margin": {
+  "min": 0.00024922315413444807,
+  "median": 0.008410480174724483,
+  "max": 0.02127533110309965
+ },
+ "first_actions_reference": [
+  {
+   "action_id": 0,
+   "action_dose": 0.0,
+   "n": 15
+  },
+  {
+   "action_id": 1,
+   "action_dose": 0.5,
+   "n": 1
+  },
+  {
+   "action_id": 1,
+   "action_dose": 1.0,
+   "n": 2
+  },
+  {
+   "action_id": 2,
+   "action_dose": 0.5,
+   "n": 2
+  },
+  {
+   "action_id": 2,
+   "action_dose": 1.0,
+   "n": 4
+  }
+ ],
+ "elapsed_seconds": 3104.2,
+ "hre_device": "cpu",
+ "threads": 6,
+ "machine": {
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "processor": "arm",
+  "python": "3.12.12",
+  "torch": "2.15.0"
+ }
+}

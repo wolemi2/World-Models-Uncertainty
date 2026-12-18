@@ -1,0 +1,88 @@
+{
+ "status": "COMPLETE",
+ "world_model": "HRE",
+ "bundle_params": 28680,
+ "cells": [
+  "E400000_N435000",
+  "E410000_N358000",
+  "E431000_N369000",
+  "E415000_N440000",
+  "E410000_N372000",
+  "E413000_N360000"
+ ],
+ "decisions": 24,
+ "particles": 2048,
+ "sequences": 343,
+ "summary": [
+  {
+   "comparison": "epistemic_only_vs_full",
+   "decisions": 24,
+   "first_actions_changed": 0,
+   "sequences_changed": 0,
+   "best_shift_mean": -0.05513983143462845,
+   "best_shift_min": -0.3960728366435893,
+   "best_shift_max": -0.007172344202497238,
+   "max_differential_shift": 0.0003708721083842681,
+   "max_certificate_ratio": 0.07075702450720724,
+   "max_regret": 0.0
+  },
+  {
+   "comparison": "mean_only_vs_full",
+   "decisions": 24,
+   "first_actions_changed": 0,
+   "sequences_changed": 0,
+   "best_shift_mean": -0.059685604342045194,
+   "best_shift_min": -0.4056062413443723,
+   "best_shift_max": -0.010265752002892592,
+   "max_differential_shift": 0.0004027190996986896,
+   "max_certificate_ratio": 0.2781534790132327,
+   "max_regret": 0.0
+  }
+ ],
+ "full_predictive_margin": {
+  "min": 0.0007572584899358525,
+  "median": 0.00816087635778609,
+  "max": 0.02103954318213269
+ },
+ "first_actions_full_predictive": [
+  {
+   "action_id": 0,
+   "action_dose": 0.0,
+   "n": 16
+  },
+  {
+   "action_id": 1,
+   "action_dose": 1.0,
+   "n": 3
+  },
+  {
+   "action_id": 2,
+   "action_dose": 0.5,
+   "n": 1
+  },
+  {
+   "action_id": 2,
+   "action_dose": 1.0,
+   "n": 4
+  }
+ ],
+ "comparison_with_gp_q1": {
+  "contexts_compared": 24,
+  "same_first_action_as_gp": 24,
+  "same_sequence_as_gp": 24,
+  "note": "contexts after month 0 follow each model's own reference path, so only month 0 is an identical context"
+ },
+ "seconds_per_decision_and_belief": {
+  "median": 31.3614239692688,
+  "max": 37.43029189109802
+ },
+ "elapsed_seconds": 2329.9,
+ "hre_device": "cpu",
+ "threads": 6,
+ "machine": {
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "processor": "arm",
+  "python": "3.12.12",
+  "torch": "2.15.0"
+ }
+}

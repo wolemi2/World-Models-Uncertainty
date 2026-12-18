@@ -1,0 +1,84 @@
+~/.venvs/hre-peat/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+[CELL 1/6] E400000_N435000
+    month  0 efficacy_known              action=1 dose=1.0 margin=0.001727 42.1s
+    month  0 efficacy_uncertain          action=1 dose=0.5 margin=0.000249 37.9s
+    month  0 efficacy_uncertain_wm_mean  action=1 dose=1.0 margin=0.000685 37.1s
+    month  6 efficacy_known              action=2 dose=0.5 margin=0.010093 44.1s
+    month  6 efficacy_uncertain          action=2 dose=0.5 margin=0.007592 43.4s
+    month  6 efficacy_uncertain_wm_mean  action=2 dose=0.5 margin=0.004863 45.7s
+    month 12 efficacy_known              action=0 dose=0.0 margin=0.008239 41.2s
+    month 12 efficacy_uncertain          action=0 dose=0.0 margin=0.008325 39.9s
+    month 12 efficacy_uncertain_wm_mean  action=0 dose=0.0 margin=0.010324 40.9s
+    month 18 efficacy_known              action=0 dose=0.0 margin=0.008198 39.9s
+    month 18 efficacy_uncertain          action=0 dose=0.0 margin=0.008518 43.4s
+    month 18 efficacy_uncertain_wm_mean  action=0 dose=0.0 margin=0.010484 38.0s
+[CELL 2/6] E410000_N358000
+    month  0 efficacy_known              action=2 dose=1.0 margin=0.015051 40.4s
+    month  0 efficacy_uncertain          action=2 dose=1.0 margin=0.010958 36.5s
+    month  0 efficacy_uncertain_wm_mean  action=2 dose=1.0 margin=0.008357 44.2s
+    month  6 efficacy_known              action=0 dose=0.0 margin=0.021040 40.4s
+    month  6 efficacy_uncertain          action=0 dose=0.0 margin=0.021275 43.7s
+    month  6 efficacy_uncertain_wm_mean  action=0 dose=0.0 margin=0.022711 36.4s
+    month 12 efficacy_known              action=0 dose=0.0 margin=0.009990 42.4s
+    month 12 efficacy_uncertain          action=0 dose=0.0 margin=0.009848 49.0s
+    month 12 efficacy_uncertain_wm_mean  action=0 dose=0.0 margin=0.013042 40.4s
+    month 18 efficacy_known              action=0 dose=0.0 margin=0.001448 47.0s
+    month 18 efficacy_uncertain          action=0 dose=0.0 margin=0.003123 52.6s
+    month 18 efficacy_uncertain_wm_mean  action=0 dose=0.0 margin=0.006658 41.5s
+[CELL 3/6] E431000_N369000
+    month  0 efficacy_known              action=2 dose=1.0 margin=0.015046 42.8s
+    month  0 efficacy_uncertain          action=2 dose=1.0 margin=0.011087 37.6s
+    month  0 efficacy_uncertain_wm_mean  action=2 dose=1.0 margin=0.008716 38.9s
+    month  6 efficacy_known              action=0 dose=0.0 margin=0.015182 38.6s
+    month  6 efficacy_uncertain          action=0 dose=0.0 margin=0.015504 50.7s
+    month  6 efficacy_uncertain_wm_mean  action=0 dose=0.0 margin=0.017406 43.2s
+    month 12 efficacy_known              action=0 dose=0.0 margin=0.001690 48.6s
+    month 12 efficacy_uncertain          action=0 dose=0.0 margin=0.000639 48.9s
+    month 12 efficacy_uncertain_wm_mean  action=0 dose=0.0 margin=0.002835 52.9s
+    month 18 efficacy_known              action=2 dose=1.0 margin=0.015104 51.2s
+    month 18 efficacy_uncertain          action=2 dose=1.0 margin=0.011084 40.7s
+    month 18 efficacy_uncertain_wm_mean  action=2 dose=1.0 margin=0.008661 49.6s
+[CELL 4/6] E415000_N440000
+    month  0 efficacy_known              action=1 dose=1.0 margin=0.001704 45.5s
+    month  0 efficacy_uncertain          action=1 dose=1.0 margin=0.000756 42.4s
+    month  0 efficacy_uncertain_wm_mean  action=1 dose=1.0 margin=0.000716 42.3s
+    month  6 efficacy_known              action=2 dose=0.5 margin=0.011095 38.8s
+    month  6 efficacy_uncertain          action=2 dose=0.5 margin=0.009074 39.3s
+    month  6 efficacy_uncertain_wm_mean  action=2 dose=0.5 margin=0.006402 41.9s
+    month 12 efficacy_known              action=0 dose=0.0 margin=0.008236 44.8s
+    month 12 efficacy_uncertain          action=0 dose=0.0 margin=0.008588 42.0s
+    month 12 efficacy_uncertain_wm_mean  action=0 dose=0.0 margin=0.010521 45.5s
+    month 18 efficacy_known              action=0 dose=0.0 margin=0.008196 49.5s
+    month 18 efficacy_uncertain          action=0 dose=0.0 margin=0.008484 42.2s
+    month 18 efficacy_uncertain_wm_mean  action=0 dose=0.0 margin=0.010463 42.3s
+[CELL 5/6] E410000_N372000
+    month  0 efficacy_known              action=2 dose=1.0 margin=0.004501 40.6s
+    month  0 efficacy_uncertain          action=2 dose=1.0 margin=0.002154 40.2s
+    month  0 efficacy_uncertain_wm_mean  action=2 dose=1.0 margin=0.002433 42.9s
+    month  6 efficacy_known              action=1 dose=1.0 margin=0.015367 42.4s
+    month  6 efficacy_uncertain          action=1 dose=1.0 margin=0.015380 47.0s
+    month  6 efficacy_uncertain_wm_mean  action=1 dose=1.0 margin=0.015368 45.1s
+    month 12 efficacy_known              action=0 dose=0.0 margin=0.008251 41.3s
+    month 12 efficacy_uncertain          action=0 dose=0.0 margin=0.008337 46.2s
+    month 12 efficacy_uncertain_wm_mean  action=0 dose=0.0 margin=0.010356 40.7s
+    month 18 efficacy_known              action=0 dose=0.0 margin=0.001961 40.2s
+    month 18 efficacy_uncertain          action=0 dose=0.0 margin=0.002475 41.0s
+    month 18 efficacy_uncertain_wm_mean  action=0 dose=0.0 margin=0.005131 38.8s
+[CELL 6/6] E413000_N360000
+    month  0 efficacy_known              action=0 dose=0.0 margin=0.008010 42.9s
+    month  0 efficacy_uncertain          action=0 dose=0.0 margin=0.008158 37.2s
+    month  0 efficacy_uncertain_wm_mean  action=0 dose=0.0 margin=0.010564 38.4s
+    month  6 efficacy_known              action=0 dose=0.0 margin=0.008012 39.6s
+    month  6 efficacy_uncertain          action=0 dose=0.0 margin=0.008304 41.9s
+    month  6 efficacy_uncertain_wm_mean  action=0 dose=0.0 margin=0.010627 39.0s
+    month 12 efficacy_known              action=0 dose=0.0 margin=0.008126 41.2s
+    month 12 efficacy_uncertain          action=0 dose=0.0 margin=0.007968 43.8s
+    month 12 efficacy_uncertain_wm_mean  action=0 dose=0.0 margin=0.010387 40.7s
+    month 18 efficacy_known              action=0 dose=0.0 margin=0.008207 42.0s
+    month 18 efficacy_uncertain          action=0 dose=0.0 margin=0.008496 37.6s
+    month 18 efficacy_uncertain_wm_mean  action=0 dose=0.0 margin=0.010557 38.9s
+Q1 replication check (efficacy_known vs Q1 full_predictive, month 0): [{'cell_id': 'E400000_N435000', 'max_abs_diff_month0': 0.0}, {'cell_id': 'E410000_N358000', 'max_abs_diff_month0': 0.0}, {'cell_id': 'E431000_N369000', 'max_abs_diff_month0': 0.0}, {'cell_id': 'E415000_N440000', 'max_abs_diff_month0': 0.0}, {'cell_id': 'E410000_N372000', 'max_abs_diff_month0': 0.0}, {'cell_id': 'E413000_N360000', 'max_abs_diff_month0': 0.0}]
+                                      comparison  decisions  first_actions_changed  sequences_changed  certificate_fails  best_shift_mean  best_shift_max  max_anchored_shift  max_ratio  max_regret
+            efficacy_known_vs_efficacy_uncertain         24                      1                  3                  4        -0.002432        0.000000            0.171551  27.503471    0.000756
+efficacy_uncertain_wm_mean_vs_efficacy_uncertain         24                      1                  2                  4        -0.057263       -0.005476            0.008999  22.009642    0.000641

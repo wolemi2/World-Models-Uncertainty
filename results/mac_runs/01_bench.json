@@ -1,0 +1,40 @@
+{
+ "machine": {
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "processor": "arm",
+  "machine": "arm64",
+  "python": "3.12.12",
+  "torch": "2.15.0",
+  "cpu_threads": 6
+ },
+ "timings": [
+  {
+   "device": "cpu",
+   "particles": 512,
+   "rows": 175616,
+   "median_seconds": 0.16682725003920496,
+   "extra_peak_rss_mb": 405.6
+  },
+  {
+   "device": "cpu",
+   "particles": 2048,
+   "rows": 702464,
+   "median_seconds": 0.9352312919218093,
+   "extra_peak_rss_mb": 914.4
+  },
+  {
+   "device": "mps",
+   "particles": 512,
+   "rows": 175616,
+   "median_seconds": 0.1232568328268826,
+   "extra_peak_rss_mb": 52.8
+  },
+  {
+   "device": "mps",
+   "particles": 2048,
+   "rows": 702464,
+   "median_seconds": 0.5430413750000298,
+   "extra_peak_rss_mb": 0.0
+  }
+ ]
+}

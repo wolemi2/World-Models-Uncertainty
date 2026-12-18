@@ -1,0 +1,33 @@
+{
+ "machine": {
+  "platform": "Linux-6.18.44-fc-v2641-x86_64-with-glibc2.39",
+  "torch": "2.15.0+cu132",
+  "threads": 4
+ },
+ "timings": [
+  {
+   "model": "svgp_adapter",
+   "particles": 512,
+   "rows": 175616,
+   "median_seconds": 115.886233861,
+   "all_seconds": [
+    115.886233861,
+    115.34518237999998,
+    122.32807248999995
+   ],
+   "extra_peak_rss_mb": 363.5
+  },
+  {
+   "model": "svgp_adapter",
+   "particles": 2048,
+   "rows": 702464,
+   "median_seconds": 457.4767634320001,
+   "all_seconds": [
+    468.17141224399995,
+    447.694052759,
+    457.4767634320001
+   ],
+   "extra_peak_rss_mb": 789.0
+  }
+ ]
+}

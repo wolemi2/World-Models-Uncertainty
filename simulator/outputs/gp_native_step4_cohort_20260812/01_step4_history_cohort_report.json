@@ -1,0 +1,65 @@
+{
+  "status": "PASS_STEP4_HISTORY_COHORT",
+  "script_version": "2026-08-12-peat-sim-gp-native-steps4-7-v1",
+  "generated_at_utc": "2026-08-12T01:25:48.363120+00:00",
+  "elapsed_seconds": 7.515096631992492,
+  "scientific_purpose": "Freeze a pre-policy common cohort compatible with the repaired GP history contract.",
+  "step3_acceptance": {
+    "status_in_report": "FAIL_GP_NATIVE_STEP3",
+    "acceptance": "reviewed_fp32_parity_only_acceptance",
+    "report_path": "<PROJECT_ROOT>/outputs/gp_native_step3_20260811/01_gp_native_step3_report.json",
+    "report_sha256": "8d1a6bb9ba58fea43953e967a3bcf9e7eb7b3f9e3eb816c174edb01626e16f04",
+    "parity": {
+      "mean_max_abs": 5.467011074539174e-07,
+      "variance_max_abs": 2.9560240093380596e-08,
+      "crn_max_abs_identical_candidates": 0.0,
+      "minimum_residual_correlation_eigenvalue": 0.30253790123197205,
+      "smoke_test_cell": "E360000_N417000"
+    }
+  },
+  "v21_report": {
+    "path": "<PROJECT_ROOT>/outputs/stage5b_v21_dynamic_bare_peat_checkpointbridge/05_stage5b_v21_bridge_report.json",
+    "sha256": "337cfd4f5d3b431df677c41e3bc4b27abf2fc2115d181654984e59b4d5c88b98"
+  },
+  "cell_selection": {
+    "path": "<PROJECT_ROOT>/outputs/stage5b_v1/03_stage5b_cell_selection.csv",
+    "sha256": "6cc7f2f059a9ed7e071a3690a22019df14fe4de75f93aeefa2a9e57014a21a85"
+  },
+  "start_date": "2023-01-01",
+  "original_cells": 20,
+  "compatible_cells": [
+    "E400000_N435000",
+    "E416000_N374000",
+    "E396000_N360000",
+    "E410000_N358000",
+    "E399000_N407000",
+    "E413000_N374000",
+    "E431000_N369000",
+    "E402000_N370000",
+    "E430000_N368000",
+    "E415000_N440000",
+    "E409000_N396000",
+    "E428000_N393000",
+    "E410000_N372000",
+    "E426000_N368000",
+    "E423000_N381000",
+    "E413000_N360000",
+    "E419000_N372000",
+    "E414000_N373000"
+  ],
+  "excluded_cells": [
+    "E396000_N425000",
+    "E399000_N446000"
+  ],
+  "retention": 0.9,
+  "history_requirement": "exact finite observed state+forcing values for each of the 12 pre-start months",
+  "support_q995_training_diagnostic": 218.25957832766093,
+  "hard_checks": {
+    "frozen_selection_has_20_unique_cells": true,
+    "only_predeclared_history_incompatible_cells_excluded": true,
+    "retention_at_least_90pct": true,
+    "exact_common_history_cohort_is_18": true,
+    "filter_does_not_use_gp_or_policy_outcomes": true
+  },
+  "next_step": "RUN_STEP5_INTEGRATED_GP_V21_PARITY"
+}

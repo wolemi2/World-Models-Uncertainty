@@ -1,0 +1,937 @@
+{
+  "status": "PASS",
+  "script_version": "2026-08-08-peat-sim-stage5b-dynamic-bare-peat-runner-v2.1-checkpointbridge",
+  "core_script_version": "2026-08-08-peat-sim-stage5b-dynamic-bare-peat-core-v2.1-checkpointbridge",
+  "generated_at_utc": "2026-08-08 16:47:03.845495+00:00",
+  "elapsed_seconds": 5498.776555872999,
+  "scientific_label": "STAGE_5B_V21_ACTION_START_EXPOSURE_CORRECTION_TARGETED_SENSITIVITY_AND_CHECKPOINT_BRIDGE",
+  "stage_decision": "STAGE5B_V21_COMPLETE_READY_FOR_FINAL_PROMOTION_INTERPRETATION",
+  "protocol": {
+    "status": "PREREGISTERED_BEFORE_STAGE5B_V21_CHECKPOINT_BRIDGE_POLICY_RESULTS",
+    "script_version": "2026-08-08-peat-sim-stage5b-dynamic-bare-peat-runner-v2.1-checkpointbridge",
+    "core_script_version": "2026-08-08-peat-sim-stage5b-dynamic-bare-peat-core-v2.1-checkpointbridge",
+    "generated_at_utc": "2026-08-08 15:14:42.214611+00:00",
+    "scientific_label": "STAGE_5B_V21_ACTION_START_EXPOSURE_CORRECTION_TARGETED_SENSITIVITY_AND_CHECKPOINT_BRIDGE",
+    "reference": "Stage 5B-v1 and completed Stage 5B-v2 remain immutable references.",
+    "single_corrected_mechanism": "stabilisation direct b_t removal is bounded by simulated bare-peat exposure present at action start, instead of static mapped b0",
+    "reason_for_correction": "Stage 5B-v2 policy disagreements were concentrated in near-zero-baseline cells where re-exposure created b_t>0 but direct stabilisation reduction remained tied to b0 and could therefore be zero.",
+    "unchanged": [
+      "frozen Ridge observational model and static bare_peat_fraction feature",
+      "action catalogue, doses, rewards and costs",
+      "20 Stage 5B stress-test cells for the primary central-profile result",
+      "low/central/high outer intervention-response scenarios",
+      "three paired stochastic replicates",
+      "2048-particle exhaustive all-scenario risk-sensitive MPC",
+      "planner and outer-disturbance seeds",
+      "24-month control and 36-month evaluation horizons"
+    ],
+    "compute_optimisations_without_scientific_change": [
+      "compute each robust month-zero MPC plan once per cell/replicate/profile and reuse it across outer low/central/high evaluation scenarios",
+      "run the corrected central profile on all 20 cells",
+      "restrict conservative/optimistic mechanism sensitivity to a deterministic diagnostic-cell union"
+    ],
+    "legacy_checkpoint_bridge": {
+      "enabled_when_resume": true,
+      "legacy_output_dir": "<PROJECT_ROOT>/outputs/stage5b_v21_dynamic_bare_peat",
+      "legacy_checkpoint_dir": "<PROJECT_ROOT>/outputs/stage5b_v21_dynamic_bare_peat/_checkpoints",
+      "discovery_rule": "scan every currently present *.csv; never assume a completed progress count",
+      "reuse_rule": "reuse only complete checkpoints from the exact original v2.1 code/config hashes that belong to this reduced matrix, match frozen paired draws, and for MPC match corrected planner seeds and 2048 particles",
+      "irrelevant_old_jobs": "validated/recognised old jobs outside the reduced matrix are ignored and never copied",
+      "invalid_or_partial_old_jobs": "rejected and recomputed if the final-gate matrix needs them"
+    },
+    "targeted_profile_sensitivity": {
+      "selection_rule": "union of all cells where completed Stage5B-v1 and Stage5B-v2 exhaustive-MPC decisions disagreed, plus the pre-existing minimum/median/maximum baseline-bare-peat mechanism-audit cells",
+      "v2_policy_disagreement_cells": [
+        "E396000_N425000",
+        "E399000_N407000",
+        "E400000_N435000",
+        "E415000_N440000"
+      ],
+      "mechanism_audit_cells": [
+        "E399000_N407000",
+        "E402000_N370000",
+        "E416000_N374000"
+      ],
+      "targeted_cells": [
+        "E400000_N435000",
+        "E416000_N374000",
+        "E399000_N407000",
+        "E402000_N370000",
+        "E415000_N440000",
+        "E396000_N425000"
+      ],
+      "targeted_cell_count": 6,
+      "central_full_cells": [
+        "E400000_N435000",
+        "E416000_N374000",
+        "E399000_N446000",
+        "E396000_N360000",
+        "E410000_N358000",
+        "E399000_N407000",
+        "E413000_N374000",
+        "E431000_N369000",
+        "E402000_N370000",
+        "E430000_N368000",
+        "E415000_N440000",
+        "E409000_N396000",
+        "E428000_N393000",
+        "E410000_N372000",
+        "E426000_N368000",
+        "E423000_N381000",
+        "E413000_N360000",
+        "E419000_N372000",
+        "E396000_N425000",
+        "E414000_N373000"
+      ],
+      "central_full_cell_count": 20,
+      "conservative_cells": [
+        "E400000_N435000",
+        "E416000_N374000",
+        "E399000_N407000",
+        "E402000_N370000",
+        "E415000_N440000",
+        "E396000_N425000"
+      ],
+      "optimistic_cells": [
+        "E400000_N435000",
+        "E416000_N374000",
+        "E399000_N407000",
+        "E402000_N370000",
+        "E415000_N440000",
+        "E396000_N425000"
+      ],
+      "confirmatory_vs_exploratory": "central 20-cell corrected run is the primary full spatial result; conservative/optimistic runs are targeted mechanism diagnostics"
+    },
+    "matrix": {
+      "profiles": {
+        "central": {
+          "cells": 20,
+          "scope": "full_20_cell"
+        },
+        "conservative": {
+          "cells": 6,
+          "scope": "targeted_diagnostic"
+        },
+        "optimistic": {
+          "cells": 6,
+          "scope": "targeted_diagnostic"
+        }
+      },
+      "policies": [
+        "no_action",
+        "exhaustive_mpc"
+      ],
+      "outer_scenarios": [
+        "low",
+        "central",
+        "high"
+      ],
+      "replicates": 3,
+      "planner_particles": 2048,
+      "jobs": 576,
+      "expected_rollout_rows": 21312,
+      "fresh_run_mpc_trajectories": 288,
+      "fresh_run_nominal_mpc_decision_calls_without_month_zero_cache": 1152,
+      "fresh_run_month_zero_calls_after_cache": 96,
+      "fresh_run_mpc_decision_calls_after_cache": 960,
+      "full_three_profile_20_cell_jobs_not_run": 1080,
+      "paired_draws_across_profiles_where_profiles_overlap": true
+    },
+    "profiles": {
+      "conservative": {
+        "name": "conservative",
+        "stabilisation_action_id": 2,
+        "stabilisation_delay_months": 1,
+        "stabilisation_rise_months": 30.0,
+        "stabilisation_max_fraction_of_exposure_at_action_removed": 0.7,
+        "monthly_reexposure_rate": 0.0006,
+        "maximum_monthly_reexposure": 0.002,
+        "reexposure_surface_stability_weight": 0.45,
+        "reexposure_vegetation_establishment_weight": 0.35,
+        "reexposure_hydrological_recovery_weight": 0.2,
+        "slope_reference_degrees": 20.0,
+        "maximum_slope_multiplier": 0.5,
+        "drainage_reference_fraction": 0.2,
+        "maximum_drainage_multiplier": 0.5,
+        "minimum_material_bare_peat_fraction": 0.0005,
+        "sphagnum_action_id": 3,
+        "sphagnum_max_dynamic_bare_peat_fraction": 0.03
+      },
+      "central": {
+        "name": "central",
+        "stabilisation_action_id": 2,
+        "stabilisation_delay_months": 1,
+        "stabilisation_rise_months": 18.0,
+        "stabilisation_max_fraction_of_exposure_at_action_removed": 0.9,
+        "monthly_reexposure_rate": 0.00035,
+        "maximum_monthly_reexposure": 0.0015,
+        "reexposure_surface_stability_weight": 0.45,
+        "reexposure_vegetation_establishment_weight": 0.35,
+        "reexposure_hydrological_recovery_weight": 0.2,
+        "slope_reference_degrees": 20.0,
+        "maximum_slope_multiplier": 0.5,
+        "drainage_reference_fraction": 0.2,
+        "maximum_drainage_multiplier": 0.5,
+        "minimum_material_bare_peat_fraction": 0.0005,
+        "sphagnum_action_id": 3,
+        "sphagnum_max_dynamic_bare_peat_fraction": 0.05
+      },
+      "optimistic": {
+        "name": "optimistic",
+        "stabilisation_action_id": 2,
+        "stabilisation_delay_months": 1,
+        "stabilisation_rise_months": 12.0,
+        "stabilisation_max_fraction_of_exposure_at_action_removed": 1.0,
+        "monthly_reexposure_rate": 0.0002,
+        "maximum_monthly_reexposure": 0.001,
+        "reexposure_surface_stability_weight": 0.45,
+        "reexposure_vegetation_establishment_weight": 0.35,
+        "reexposure_hydrological_recovery_weight": 0.2,
+        "slope_reference_degrees": 20.0,
+        "maximum_slope_multiplier": 0.5,
+        "drainage_reference_fraction": 0.2,
+        "maximum_drainage_multiplier": 0.5,
+        "minimum_material_bare_peat_fraction": 0.0005,
+        "sphagnum_action_id": 3,
+        "sphagnum_max_dynamic_bare_peat_fraction": 0.1
+      }
+    },
+    "stop_rule": "This is the final bare-peat promotion check. If hard mechanism gates pass, the corrected central 20-cell result preserves the qualitative Stage5B conclusion, and targeted conservative/optimistic diagnostics are non-pathological, promote v2.1 and proceed to Stage 6B. Otherwise retain v1 as primary and report v2/v2.1 as sensitivity; do not retune again.",
+    "not_claimed": [
+      "The dynamic bare-peat coefficients are not identified causal effects.",
+      "A simulated b_t trajectory is not an observed restoration trajectory.",
+      "The 20 stress-test cells do not estimate the regional average.",
+      "Targeted conservative/optimistic diagnostics are not a new representative spatial estimate.",
+      "This run does not change the observational model, rewards or action space."
+    ]
+  },
+  "inputs": {
+    "contract": {
+      "path": "<PROJECT_ROOT>/peat_sim_action_contract_v1.json",
+      "size_bytes": 8676,
+      "sha256": "a1bd38ad72654db85ad37cc36c667e1ca6a1b8b4cf483e5a6652e7a1c868e418"
+    },
+    "mechanism_config": {
+      "path": "<PROJECT_ROOT>/peat_sim_dynamic_bare_peat_profiles_v21_checkpointbridge.json",
+      "size_bytes": 3620,
+      "sha256": "37d3937bac9cc876cc2d1c88d40eb648382942c445166a0d58e695b97926d67f"
+    },
+    "model": {
+      "model_path": "<PROJECT_ROOT>/data/processed/world-models/observational-linear-closure-v2/models/selected_ridge_direct.joblib",
+      "model_sha256": "c53fff62caf3ce36f1586a78c8340ced733bbc86912fd42426fb8540a581d120",
+      "report_path": "<PROJECT_ROOT>/data/processed/world-models/observational-linear-closure-v2/model1_closure_report.json",
+      "report_sha256": "6f35cb02525ab1885f1551aed629a49c96033c9d6bc49a355dfd99f45f66d608",
+      "feature_names": [
+        "ndvi_t",
+        "ndwi_t",
+        "vv_asc_linear_t",
+        "vh_asc_linear_t",
+        "vv_desc_linear_t",
+        "vh_desc_linear_t",
+        "rainfall_mm_t",
+        "temperature_c_t",
+        "peat_depth_cm",
+        "bare_peat_fraction",
+        "drainage_fraction",
+        "slope_deg",
+        "elevation_m"
+      ],
+      "target_names": [
+        "ndvi",
+        "ndwi",
+        "vv_asc_linear",
+        "vh_asc_linear",
+        "vv_desc_linear",
+        "vh_desc_linear"
+      ],
+      "bundle": {
+        "type": "LinearWorldModel",
+        "has_predict": true,
+        "predict_signature": "(X: 'Any', state_t: 'Any') -> 'np.ndarray'"
+      },
+      "fast_affine": {
+        "script_version": "2026-08-03-peat-sim-fast-cem-v3",
+        "formulation": "direct",
+        "weight_shape": [
+          6,
+          13
+        ],
+        "validated": true,
+        "validation_rows": 4096,
+        "maximum_absolute_error": 2.220446049250313e-16
+      }
+    },
+    "panel": {
+      "path": "<PROJECT_ROOT>/data/processed/final-data-spine/master_panel_2018_01_to_2025_12.parquet",
+      "size_bytes": 96722981,
+      "sha256": "b727337c80b1bbb4105d2aa540fe14c3dee486f9381b3f0a732ea69bf841d9f6",
+      "rows": 232512
+    },
+    "transitions": {
+      "path": "<PROJECT_ROOT>/data/processed/final-data-spine/transitions_eligible.parquet",
+      "size_bytes": 53574096,
+      "sha256": "55d8f09de0945c60bdaa51a3906fd6fe8c2f6cf94d479c50e46a75a52dd0f71b",
+      "rows": 216564
+    },
+    "stage5b_cell_selection": {
+      "path": "<PROJECT_ROOT>/outputs/stage5b_v1/03_stage5b_cell_selection.csv",
+      "size_bytes": 8491,
+      "sha256": "6cc7f2f059a9ed7e071a3690a22019df14fe4de75f93aeefa2a9e57014a21a85"
+    },
+    "stage5b_v2_rollouts": {
+      "path": "<PROJECT_ROOT>/outputs/stage5b_v2_dynamic_bare_peat/03_stage5b_v2_matched_rollouts.csv",
+      "size_bytes": 21897583,
+      "sha256": "4d62b0199a234e6373299c65221121864b76b266a204d067cbbb1e16d5ccdb39"
+    },
+    "stage5b_v2_report": {
+      "path": "<PROJECT_ROOT>/outputs/stage5b_v2_dynamic_bare_peat/05_stage5b_v2_report.json",
+      "size_bytes": 1285579,
+      "sha256": "599c95955cd490cf7df86c11bacf73191e530740b48964b3421b561b914cca3e"
+    }
+  },
+  "frozen_stage5b_parameters": {
+    "project_root": "<PROJECT_ROOT>",
+    "contract": "<PROJECT_ROOT>/peat_sim_action_contract_v1.json",
+    "model": "<PROJECT_ROOT>/data/processed/world-models/observational-linear-closure-v2/models/selected_ridge_direct.joblib",
+    "model_report": "<PROJECT_ROOT>/data/processed/world-models/observational-linear-closure-v2/model1_closure_report.json",
+    "panel": "<PROJECT_ROOT>/data/processed/final-data-spine/master_panel_2018_01_to_2025_12.parquet",
+    "transitions": "<PROJECT_ROOT>/data/processed/final-data-spine/transitions_eligible.parquet",
+    "stage5a_report": "<PROJECT_ROOT>/outputs/stage5a_v1/05_stage5a_report.json",
+    "stage5a1_report": "<PROJECT_ROOT>/outputs/stage5a1_exhaustive_v1/05_stage5a1_report.json",
+    "stage5a1_top_sequences": "<PROJECT_ROOT>/outputs/stage5a1_exhaustive_v1/03_stage5a1_top_sequences.csv",
+    "stage5a1_rollouts": "<PROJECT_ROOT>/outputs/stage5a1_exhaustive_v1/04_stage5a1_cem_vs_exhaustive_rollouts.csv",
+    "output_dir": "<PROJECT_ROOT>/outputs/stage5b_v1",
+    "start_date": "2023-01-01",
+    "cell_count": 20,
+    "stochastic_replicates": 3,
+    "initial_budget": 1.0,
+    "control_horizon_months": 24,
+    "evaluation_horizon_months": 36,
+    "planning_horizon_months": 18,
+    "decision_interval_months": 6,
+    "risk_aversion": 0.35,
+    "use_q10_term": false,
+    "sequence_batch_size": 128,
+    "preflight_contexts_per_stratum": 6,
+    "preflight_particles": [
+      128,
+      512,
+      2048
+    ],
+    "candidate_particles": 512,
+    "reference_particles": 2048,
+    "minimum_particle_action_agreement": 0.9,
+    "maximum_p95_particle_relative_regret": 0.01,
+    "fast_validation_rows": 4096,
+    "fast_validation_tolerance": 1e-10,
+    "residual_max_rows": 100000,
+    "support_max_rows": 200000,
+    "support_train_end": "2022-12-31",
+    "support_shrinkage": 0.1,
+    "bootstrap_replicates": 10000,
+    "seed": 20260804,
+    "threads": 1,
+    "overwrite": true,
+    "resume": false
+  },
+  "fast_path_validation": {
+    "status": "PASS",
+    "rows": 4096,
+    "absolute_tolerance": 1e-10,
+    "maximum_absolute_error": 2.220446049250313e-16,
+    "mean_absolute_error": 2.061601431256122e-17,
+    "formulation": "direct",
+    "weight_shape": [
+      6,
+      13
+    ]
+  },
+  "residual_uncertainty": {
+    "rows": 100000,
+    "target_columns": [
+      "ndvi_t1",
+      "ndwi_t1",
+      "vv_asc_linear_t1",
+      "vh_asc_linear_t1",
+      "vv_desc_linear_t1",
+      "vh_desc_linear_t1"
+    ],
+    "residual_mean": {
+      "ndvi": 5.726300942454897e-05,
+      "ndwi": 6.732216298978388e-05,
+      "vv_asc_linear": 2.1747510190780194e-05,
+      "vh_asc_linear": 1.0006023665048088e-05,
+      "vv_desc_linear": 3.218467565337642e-05,
+      "vh_desc_linear": 9.017215305734665e-06
+    },
+    "residual_std": {
+      "ndvi": 0.09877052227195007,
+      "ndwi": 0.0928305000404734,
+      "vv_asc_linear": 0.012080730637020124,
+      "vh_asc_linear": 0.002630120566076039,
+      "vv_desc_linear": 0.012261381076566658,
+      "vh_desc_linear": 0.0028774083932647733
+    },
+    "winsorised_covariance": [
+      [
+        0.008872829526057963,
+        0.000596637375164224,
+        -0.00019265656221778774,
+        -2.2330526319104477e-05,
+        -0.00011291442245765281,
+        -1.7207943971135552e-05
+      ],
+      [
+        0.0005966373751642242,
+        0.007249848894678377,
+        2.4973350467727515e-05,
+        -3.628017611597544e-06,
+        6.334755697160165e-05,
+        7.060436971451501e-06
+      ],
+      [
+        -0.00019265656221778774,
+        2.497335046772752e-05,
+        0.0001194019082194592,
+        1.7553658592627797e-05,
+        5.845984519311017e-05,
+        1.1531810758794612e-05
+      ],
+      [
+        -2.2330526319104477e-05,
+        -3.6280176115975435e-06,
+        1.7553658592627794e-05,
+        5.506773602814151e-06,
+        1.0391278161243507e-05,
+        2.9506391925677633e-06
+      ],
+      [
+        -0.00011291442245765281,
+        6.334755697160164e-05,
+        5.845984519311017e-05,
+        1.0391278161243507e-05,
+        0.00011926661866995541,
+        2.3245042768531635e-05
+      ],
+      [
+        -1.7207943971135555e-05,
+        7.060436971451501e-06,
+        1.1531810758794612e-05,
+        2.9506391925677637e-06,
+        2.3245042768531638e-05,
+        7.1218694723921176e-06
+      ]
+    ],
+    "median_absolute_residual_z": {
+      "ndvi": 0.39309108899800116,
+      "ndwi": 0.40144109622224355,
+      "vv_asc_linear": 0.23144585603955808,
+      "vh_asc_linear": 0.2013129786177018,
+      "vv_desc_linear": 0.2564861060138402,
+      "vh_desc_linear": 0.25964672301258407
+    }
+  },
+  "training_support": {
+    "feature_names": [
+      "ndvi_t",
+      "ndwi_t",
+      "vv_asc_linear_t",
+      "vh_asc_linear_t",
+      "vv_desc_linear_t",
+      "vh_desc_linear_t",
+      "rainfall_mm_t",
+      "temperature_c_t",
+      "peat_depth_cm",
+      "bare_peat_fraction",
+      "drainage_fraction",
+      "slope_deg",
+      "elevation_m"
+    ],
+    "train_rows": 140626,
+    "train_end": "2022-12-31",
+    "shrinkage": 0.1,
+    "thresholds": {
+      "q95": 30.01712772458372,
+      "q99": 61.06844767672901,
+      "q995": 94.28304651273658,
+      "q999": 245.22467033460518
+    },
+    "marginal_low": {
+      "ndvi_t": -0.008827265048417094,
+      "ndwi_t": -0.12067981242264827,
+      "vv_asc_linear_t": 0.02313849236816168,
+      "vh_asc_linear_t": 0.0054942774066122435,
+      "vv_desc_linear_t": 0.020333819750742905,
+      "vh_desc_linear_t": 0.00469433160982892,
+      "rainfall_mm_t": 6.48128517227995,
+      "temperature_c_t": 0.18518027175540552,
+      "peat_depth_cm": 10.0,
+      "bare_peat_fraction": 0.0,
+      "drainage_fraction": 0.0,
+      "slope_deg": 0.5532639026641846,
+      "elevation_m": 109.75999938964844
+    },
+    "marginal_high": {
+      "ndvi_t": 0.9062284654500777,
+      "ndwi_t": 0.7834512376614061,
+      "vv_asc_linear_t": 0.2609447473972782,
+      "vh_asc_linear_t": 0.0617542977864935,
+      "vv_desc_linear_t": 0.2140186991309747,
+      "vh_desc_linear_t": 0.05147217670621883,
+      "rainfall_mm_t": 399.5966046676877,
+      "temperature_c_t": 18.103228604535882,
+      "peat_depth_cm": 214.07394060132967,
+      "bare_peat_fraction": 0.21077380952380953,
+      "drainage_fraction": 0.2319437749108164,
+      "slope_deg": 20.66855239868164,
+      "elevation_m": 617.0092161712355
+    },
+    "median": {
+      "ndvi_t": 0.6307431476047745,
+      "ndwi_t": 0.20110133645886724,
+      "vv_asc_linear_t": 0.06584576643938386,
+      "vh_asc_linear_t": 0.014781455844298935,
+      "vv_desc_linear_t": 0.05489218475484028,
+      "vh_desc_linear_t": 0.012853351415863112,
+      "rainfall_mm_t": 101.44324133361019,
+      "temperature_c_t": 8.148443868725579,
+      "peat_depth_cm": 48.9337109949676,
+      "bare_peat_fraction": 0.0006626604307156842,
+      "drainage_fraction": 0.028278920175498403,
+      "slope_deg": 6.415213062332372,
+      "elevation_m": 331.3615471953918
+    },
+    "robust_scale": {
+      "ndvi_t": 0.14289722907484986,
+      "ndwi_t": 0.12135182640863083,
+      "vv_asc_linear_t": 0.02068631000556938,
+      "vh_asc_linear_t": 0.004693771252960937,
+      "vv_desc_linear_t": 0.018924381537873975,
+      "vh_desc_linear_t": 0.004435585943002164,
+      "rainfall_mm_t": 70.08058096759734,
+      "temperature_c_t": 5.708680758663136,
+      "peat_depth_cm": 26.86186752465969,
+      "bare_peat_fraction": 0.0009824603545790732,
+      "drainage_fraction": 0.04192632705219393,
+      "slope_deg": 3.1703614697910116,
+      "elevation_m": 70.61947935678063
+    }
+  },
+  "matrix": {
+    "central_full_cells": 20,
+    "targeted_profile_cells": 6,
+    "targeted_cells": [
+      "E400000_N435000",
+      "E416000_N374000",
+      "E399000_N407000",
+      "E402000_N370000",
+      "E415000_N440000",
+      "E396000_N425000"
+    ],
+    "v2_policy_disagreement_cells": [
+      "E396000_N425000",
+      "E399000_N407000",
+      "E400000_N435000",
+      "E415000_N440000"
+    ],
+    "mechanism_audit_cells": [
+      "E399000_N407000",
+      "E402000_N370000",
+      "E416000_N374000"
+    ],
+    "policies": 2,
+    "scenarios": 3,
+    "replicates": 3,
+    "rows": 21312,
+    "jobs": 576,
+    "planner_particles": 2048
+  },
+  "legacy_checkpoint_bridge": {
+    "enabled": true,
+    "legacy_output_dir": "<PROJECT_ROOT>/outputs/stage5b_v21_dynamic_bare_peat",
+    "legacy_checkpoint_dir": "<PROJECT_ROOT>/outputs/stage5b_v21_dynamic_bare_peat/_checkpoints",
+    "files_discovered": 245,
+    "useful_valid_discovered": 154,
+    "imported_to_bridge": 154,
+    "already_present_in_bridge": 0,
+    "valid_but_outside_finalgate": 91,
+    "rejected_invalid_or_partial": 0,
+    "duplicate_useful_jobs": 0,
+    "rejection_examples": [],
+    "imported_job_examples": [
+      {
+        "cell_id": "E396000_N360000",
+        "scenario": "high",
+        "replicate": 2,
+        "profile": "central",
+        "policy": "exhaustive_mpc",
+        "legacy_file": "048acf671e9529c8af448a67.csv",
+        "bridge_file": "53a4830241194f3eb1578e71.csv"
+      },
+      {
+        "cell_id": "E410000_N358000",
+        "scenario": "low",
+        "replicate": 1,
+        "profile": "central",
+        "policy": "no_action",
+        "legacy_file": "072794719b324058b6e73dd0.csv",
+        "bridge_file": "8379972ba8992060d7118d52.csv"
+      },
+      {
+        "cell_id": "E400000_N435000",
+        "scenario": "high",
+        "replicate": 0,
+        "profile": "central",
+        "policy": "exhaustive_mpc",
+        "legacy_file": "0854d7fdff52d40fde380f0d.csv",
+        "bridge_file": "263605102968650955af0d9b.csv"
+      },
+      {
+        "cell_id": "E400000_N435000",
+        "scenario": "high",
+        "replicate": 1,
+        "profile": "conservative",
+        "policy": "no_action",
+        "legacy_file": "0a1ff8a2317df011d4bc2325.csv",
+        "bridge_file": "6cda3dc1afee7604f91098e4.csv"
+      },
+      {
+        "cell_id": "E400000_N435000",
+        "scenario": "low",
+        "replicate": 1,
+        "profile": "optimistic",
+        "policy": "no_action",
+        "legacy_file": "0c16eee26d5c0762bb97fc0d.csv",
+        "bridge_file": "df61215caa571244c68275f9.csv"
+      },
+      {
+        "cell_id": "E416000_N374000",
+        "scenario": "central",
+        "replicate": 1,
+        "profile": "central",
+        "policy": "no_action",
+        "legacy_file": "0ddcb11c91f693852bb54956.csv",
+        "bridge_file": "aeb02b79b3d6e60bd37f3440.csv"
+      },
+      {
+        "cell_id": "E396000_N360000",
+        "scenario": "central",
+        "replicate": 2,
+        "profile": "central",
+        "policy": "no_action",
+        "legacy_file": "0fd300106e65763a03bb99ff.csv",
+        "bridge_file": "4708b4046153e40d18e5e602.csv"
+      },
+      {
+        "cell_id": "E399000_N446000",
+        "scenario": "high",
+        "replicate": 2,
+        "profile": "central",
+        "policy": "no_action",
+        "legacy_file": "1001058fb8b8655780a0eefa.csv",
+        "bridge_file": "4fdf976614f649193311c9eb.csv"
+      },
+      {
+        "cell_id": "E416000_N374000",
+        "scenario": "central",
+        "replicate": 0,
+        "profile": "conservative",
+        "policy": "no_action",
+        "legacy_file": "112b35e926c988c3d0650056.csv",
+        "bridge_file": "75e3ef2ad0246cc5a1018406.csv"
+      },
+      {
+        "cell_id": "E396000_N360000",
+        "scenario": "central",
+        "replicate": 0,
+        "profile": "central",
+        "policy": "exhaustive_mpc",
+        "legacy_file": "12076603fc48c71586700d5f.csv",
+        "bridge_file": "bc7c53a8422d4188169013f8.csv"
+      },
+      {
+        "cell_id": "E400000_N435000",
+        "scenario": "high",
+        "replicate": 2,
+        "profile": "optimistic",
+        "policy": "exhaustive_mpc",
+        "legacy_file": "13b0d564b729227db6fc842b.csv",
+        "bridge_file": "a4239af78b4587522d5342b3.csv"
+      },
+      {
+        "cell_id": "E416000_N374000",
+        "scenario": "high",
+        "replicate": 2,
+        "profile": "conservative",
+        "policy": "no_action",
+        "legacy_file": "14b5317eb2ecdf309308eb45.csv",
+        "bridge_file": "d5cf66e2976f3d1b5c7ccb53.csv"
+      }
+    ],
+    "legacy_provenance_hashes": {
+      "core": "6bd4362dfe5fcb2ebddf0dfa386061d3c2bc529c0cf0d5e9b703929106c3669b",
+      "runner": "9e64cb7f7fb7f5a304642b35b644f43bf0803fec6c420c241582fd2457e438b9",
+      "config": "ac4e0c12653e22118c65873f2b94b07be3b9697d03eecf7a4f72a284a257cfc5"
+    },
+    "profile_manifests_identical": true,
+    "status": "LEGACY_SCAN_COMPLETE"
+  },
+  "compute_optimisation": {
+    "loaded_rollouts": 154,
+    "newly_computed_rollouts": 422,
+    "month_zero_plans_loaded_from_checkpoints": 26,
+    "month_zero_plans_computed_once": 70,
+    "month_zero_planner_calls_avoided": 141
+  },
+  "checkpoint_origin_counts": {
+    "checkpointbridge_computed": 15614,
+    "legacy_v21_exact_compatible": 5698
+  },
+  "mechanism_audit": {
+    "rows": 48,
+    "failed_rows": 0,
+    "new_edge_case_check_present": true,
+    "scalar_vector_tolerance": 1e-10
+  },
+  "integrity": {
+    "maximum_reward_reconstruction_error": 1.249000902703301e-16,
+    "draw_pairing_failures": [],
+    "invalid_executed_action_rows": 0,
+    "tail_nonzero_action_rows": 0
+  },
+  "action_counts": [
+    {
+      "mechanism_profile": "central",
+      "action_id": 0,
+      "action_dose": 0.0,
+      "count": 418
+    },
+    {
+      "mechanism_profile": "central",
+      "action_id": 1,
+      "action_dose": 0.5,
+      "count": 26
+    },
+    {
+      "mechanism_profile": "central",
+      "action_id": 1,
+      "action_dose": 1.0,
+      "count": 55
+    },
+    {
+      "mechanism_profile": "central",
+      "action_id": 2,
+      "action_dose": 0.5,
+      "count": 81
+    },
+    {
+      "mechanism_profile": "central",
+      "action_id": 2,
+      "action_dose": 1.0,
+      "count": 140
+    },
+    {
+      "mechanism_profile": "conservative",
+      "action_id": 0,
+      "action_dose": 0.0,
+      "count": 120
+    },
+    {
+      "mechanism_profile": "conservative",
+      "action_id": 1,
+      "action_dose": 0.5,
+      "count": 26
+    },
+    {
+      "mechanism_profile": "conservative",
+      "action_id": 1,
+      "action_dose": 1.0,
+      "count": 10
+    },
+    {
+      "mechanism_profile": "conservative",
+      "action_id": 2,
+      "action_dose": 0.5,
+      "count": 35
+    },
+    {
+      "mechanism_profile": "conservative",
+      "action_id": 2,
+      "action_dose": 1.0,
+      "count": 25
+    },
+    {
+      "mechanism_profile": "optimistic",
+      "action_id": 0,
+      "action_dose": 0.0,
+      "count": 121
+    },
+    {
+      "mechanism_profile": "optimistic",
+      "action_id": 1,
+      "action_dose": 0.5,
+      "count": 26
+    },
+    {
+      "mechanism_profile": "optimistic",
+      "action_id": 1,
+      "action_dose": 1.0,
+      "count": 10
+    },
+    {
+      "mechanism_profile": "optimistic",
+      "action_id": 2,
+      "action_dose": 0.5,
+      "count": 34
+    },
+    {
+      "mechanism_profile": "optimistic",
+      "action_id": 2,
+      "action_dose": 1.0,
+      "count": 25
+    }
+  ],
+  "headline_36m_objective_and_targeted_profile_diagnostics": [
+    {
+      "profile": "conservative",
+      "scope": "targeted_diagnostic",
+      "scenario": "low",
+      "mean_difference": -0.01221354431949108,
+      "ci95_low": -0.02617721680165261,
+      "ci95_high": 0.005000854577888431,
+      "ci_excludes_zero_positive": false,
+      "ci_includes_zero": true
+    },
+    {
+      "profile": "conservative",
+      "scope": "targeted_diagnostic",
+      "scenario": "central",
+      "mean_difference": 0.05195575158794575,
+      "ci95_low": 0.03576785108387653,
+      "ci95_high": 0.07082867640838308,
+      "ci_excludes_zero_positive": true,
+      "ci_includes_zero": false
+    },
+    {
+      "profile": "conservative",
+      "scope": "targeted_diagnostic",
+      "scenario": "high",
+      "mean_difference": 0.08992697822080893,
+      "ci95_low": 0.05809425910552211,
+      "ci95_high": 0.12952965191537488,
+      "ci_excludes_zero_positive": true,
+      "ci_includes_zero": false
+    },
+    {
+      "profile": "central",
+      "scope": "full_20_cell",
+      "scenario": "low",
+      "mean_difference": -0.00379343115978982,
+      "ci95_low": -0.017337232767963343,
+      "ci95_high": 0.009094403486144176,
+      "ci_excludes_zero_positive": false,
+      "ci_includes_zero": true
+    },
+    {
+      "profile": "central",
+      "scope": "full_20_cell",
+      "scenario": "central",
+      "mean_difference": 0.07050674617654074,
+      "ci95_low": 0.05303382165221246,
+      "ci95_high": 0.0880586447643005,
+      "ci_excludes_zero_positive": true,
+      "ci_includes_zero": false
+    },
+    {
+      "profile": "central",
+      "scope": "full_20_cell",
+      "scenario": "high",
+      "mean_difference": 0.11319140858233714,
+      "ci95_low": 0.0911016694189483,
+      "ci95_high": 0.13466829021092075,
+      "ci_excludes_zero_positive": true,
+      "ci_includes_zero": false
+    },
+    {
+      "profile": "optimistic",
+      "scope": "targeted_diagnostic",
+      "scenario": "low",
+      "mean_difference": -0.013138224297554237,
+      "ci95_low": -0.025586155539630243,
+      "ci95_high": 0.0018243036576860434,
+      "ci_excludes_zero_positive": false,
+      "ci_includes_zero": true
+    },
+    {
+      "profile": "optimistic",
+      "scope": "targeted_diagnostic",
+      "scenario": "central",
+      "mean_difference": 0.04949588862941423,
+      "ci95_low": 0.030382820896428388,
+      "ci95_high": 0.06984152406578348,
+      "ci_excludes_zero_positive": true,
+      "ci_includes_zero": false
+    },
+    {
+      "profile": "optimistic",
+      "scope": "targeted_diagnostic",
+      "scenario": "high",
+      "mean_difference": 0.08681421915057248,
+      "ci95_low": 0.05364177497984285,
+      "ci95_high": 0.12853620315714712,
+      "ci_excludes_zero_positive": true,
+      "ci_includes_zero": false
+    }
+  ],
+  "hard_checks": {
+    "completed_v2_hash_bound": true,
+    "authoritative_stage5b_code_hashes_match": true,
+    "frozen_inputs_hash_match": true,
+    "all_corrected_mechanism_audits_passed": true,
+    "fast_affine_validation_passed": true,
+    "expected_v21_rows": true,
+    "legacy_bridge_import_count_within_matrix": true,
+    "central_profile_has_all_20_cells": true,
+    "targeted_profiles_use_exact_diagnostic_cell_set": true,
+    "all_v2_policy_disagreement_cells_are_in_targeted_sensitivity": true,
+    "essential_values_finite": true,
+    "dynamic_bare_peat_within_unit_interval": true,
+    "reward_reconstruction_exact": true,
+    "paired_outer_draw_hashes_match_profiles": true,
+    "no_invalid_executed_actions": true,
+    "no_new_actions_in_evaluation_tail": true,
+    "action_space_remains_seven_choices": true,
+    "bare_peat_has_no_direct_reward_weight": true
+  },
+  "hard_failures": [],
+  "not_claimed": [
+    "The dynamic bare-peat coefficients are not identified causal effects.",
+    "A simulated b_t trajectory is not an observed restoration trajectory.",
+    "The 20 stress-test cells do not estimate the regional average.",
+    "Targeted conservative/optimistic diagnostics are not a new representative spatial estimate.",
+    "This run does not change the observational model, rewards or action space."
+  ],
+  "next_decision": "Analyse the full 20-cell corrected-central result, corrected-central versus completed-v2 changes, the new-exposure treatment invariant, and the targeted conservative/optimistic diagnostics on the deterministic diagnostic-cell set. This is the final bare-peat gate: promote v2.1 and proceed to Stage 6B if the mechanism is correct and the qualitative conclusion is stable; otherwise retain v1 as primary and report v2/v2.1 as sensitivity. Do not retune bare peat again.",
+  "output_files": {
+    "01_stage5b_v21_bridge_protocol.json": {
+      "path": "<PROJECT_ROOT>/outputs/stage5b_v21_dynamic_bare_peat_checkpointbridge/01_stage5b_v21_bridge_protocol.json",
+      "size_bytes": 8465,
+      "sha256": "a3bbe12fb4eddbe5de96a9b584bb35ede5f6ab2f63bb72ed7f5ec130ae63b7e9"
+    },
+    "02_stage5b_v21_bridge_mechanism_audit.csv": {
+      "path": "<PROJECT_ROOT>/outputs/stage5b_v21_dynamic_bare_peat_checkpointbridge/02_stage5b_v21_bridge_mechanism_audit.csv",
+      "size_bytes": 7576,
+      "sha256": "9766de5fcb04957730e20b121e8ddb12f756b1697b8efdb8dbd0107d890faddd"
+    },
+    "03_stage5b_v21_bridge_rollouts.csv": {
+      "path": "<PROJECT_ROOT>/outputs/stage5b_v21_dynamic_bare_peat_checkpointbridge/03_stage5b_v21_bridge_rollouts.csv",
+      "size_bytes": 20065583,
+      "sha256": "064f53f2a891fdea824abff554f70302def166db08268fe6155c833fee5d0b5f"
+    },
+    "04_stage5b_v21_bridge_effects.csv": {
+      "path": "<PROJECT_ROOT>/outputs/stage5b_v21_dynamic_bare_peat_checkpointbridge/04_stage5b_v21_bridge_effects.csv",
+      "size_bytes": 58920,
+      "sha256": "50e314e22ac3540ef0d67988333b014d0e31fb8378276d9d44d2e032c85316b1"
+    }
+  }
+}

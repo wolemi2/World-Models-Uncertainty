@@ -1,0 +1,75 @@
+{
+  "config_version": "2026-08-08-stage5b-v2.1-checkpointbridge-action-start-exposure-reference",
+  "status": "ENGINEERING_PRIOR_MECHANISM_SENSITIVITY_NOT_CAUSAL_EFFECT_ESTIMATES",
+  "primary_profile": "central",
+  "state_semantics": {
+    "observed_baseline": "bare_peat_fraction remains the frozen observational-model feature and initial condition b_0",
+    "simulated_state": "simulated_bare_peat_fraction is propagated only inside intervention rollouts",
+    "observational_model_feedback": false,
+    "direct_reward_weight": false,
+    "actions_added": false
+  },
+  "profiles": {
+    "conservative": {
+      "stabilisation_action_id": 2,
+      "stabilisation_delay_months": 1,
+      "stabilisation_rise_months": 30.0,
+      "monthly_reexposure_rate": 0.0006,
+      "maximum_monthly_reexposure": 0.002,
+      "reexposure_surface_stability_weight": 0.45,
+      "reexposure_vegetation_establishment_weight": 0.35,
+      "reexposure_hydrological_recovery_weight": 0.2,
+      "slope_reference_degrees": 20.0,
+      "maximum_slope_multiplier": 0.5,
+      "drainage_reference_fraction": 0.2,
+      "maximum_drainage_multiplier": 0.5,
+      "minimum_material_bare_peat_fraction": 0.0005,
+      "sphagnum_action_id": 3,
+      "sphagnum_max_dynamic_bare_peat_fraction": 0.03,
+      "stabilisation_max_fraction_of_exposure_at_action_removed": 0.7
+    },
+    "central": {
+      "stabilisation_action_id": 2,
+      "stabilisation_delay_months": 1,
+      "stabilisation_rise_months": 18.0,
+      "monthly_reexposure_rate": 0.00035,
+      "maximum_monthly_reexposure": 0.0015,
+      "reexposure_surface_stability_weight": 0.45,
+      "reexposure_vegetation_establishment_weight": 0.35,
+      "reexposure_hydrological_recovery_weight": 0.2,
+      "slope_reference_degrees": 20.0,
+      "maximum_slope_multiplier": 0.5,
+      "drainage_reference_fraction": 0.2,
+      "maximum_drainage_multiplier": 0.5,
+      "minimum_material_bare_peat_fraction": 0.0005,
+      "sphagnum_action_id": 3,
+      "sphagnum_max_dynamic_bare_peat_fraction": 0.05,
+      "stabilisation_max_fraction_of_exposure_at_action_removed": 0.9
+    },
+    "optimistic": {
+      "stabilisation_action_id": 2,
+      "stabilisation_delay_months": 1,
+      "stabilisation_rise_months": 12.0,
+      "monthly_reexposure_rate": 0.0002,
+      "maximum_monthly_reexposure": 0.001,
+      "reexposure_surface_stability_weight": 0.45,
+      "reexposure_vegetation_establishment_weight": 0.35,
+      "reexposure_hydrological_recovery_weight": 0.2,
+      "slope_reference_degrees": 20.0,
+      "maximum_slope_multiplier": 0.5,
+      "drainage_reference_fraction": 0.2,
+      "maximum_drainage_multiplier": 0.5,
+      "minimum_material_bare_peat_fraction": 0.0005,
+      "sphagnum_action_id": 3,
+      "sphagnum_max_dynamic_bare_peat_fraction": 0.1,
+      "stabilisation_max_fraction_of_exposure_at_action_removed": 1.0
+    }
+  },
+  "evidence_notes": [
+    "Moors for the Future describes stabilising bare peat as the first step before vegetation roots take over surface stabilisation.",
+    "Moors for the Future monitoring reports nurse-crop conversion from bare peat to near-complete vegetation cover over roughly three to four years.",
+    "The profile spread is intentionally broad because these sources support direction and timescale, not a universal cell-month causal response magnitude.",
+    "The Sphagnum bare-peat thresholds are explicit engineering suitability assumptions and are tested through profile sensitivity."
+  ],
+  "scientific_change": "Stabilisation direct bare-peat removal is referenced to simulated exposure at action start, not static baseline b0."
+}

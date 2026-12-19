@@ -1,0 +1,36 @@
+{
+  "status": "PASS_STEP5_INTEGRATED_PARITY",
+  "script_version": "2026-08-12-peat-sim-gp-native-steps4-7-v1",
+  "generated_at_utc": "2026-08-12T01:36:09.138282+00:00",
+  "elapsed_seconds": 106.46880061505362,
+  "environment": {
+    "python": "3.11.3",
+    "numpy": "2.4.6",
+    "pandas": "3.0.3",
+    "torch": "2.13.0+cu130",
+    "gpytorch": "1.15.2",
+    "device": "cuda",
+    "cuda_available": true,
+    "gpu_name": "NVIDIA A100-SXM4-40GB"
+  },
+  "test_cells": [
+    "E400000_N435000",
+    "E415000_N440000",
+    "E414000_N373000"
+  ],
+  "parity_tolerance": {
+    "rtol": 1.3e-06,
+    "atol": 1e-05,
+    "reason": "float32 GP inference on CUDA; batch-invariance, not bitwise identity"
+  },
+  "hard_checks": {
+    "all_three_batch_invariance_actions_match": true,
+    "all_three_batch_invariance_sequences_match": true,
+    "all_three_scores_float32_close": true,
+    "full_integrated_path_repeatable": true,
+    "external_ridge_residual_covariance_zero": true,
+    "action_space_seven_choices": true,
+    "v21_hard_mechanism_report_still_pass": true
+  },
+  "next_step": "RUN_STEP6_GP_PARTICLE_PREFLIGHT"
+}

@@ -95,4 +95,4 @@ Released under the MIT license (see `LICENSE`).
 
 ## Acknowledgments
 
-This work was supported by a DeepMind Fellowship (awarded in 2023). The computations described here were performed using the University of Birmingham's BlueBEAR HPC service (http://www.birmingham.ac.uk/bear).
+This work was supported by a DeepMind Fellowship (awarded in 2023).

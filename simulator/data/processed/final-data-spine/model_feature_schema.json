@@ -1,0 +1,131 @@
+{
+  "schema_version": "2026-07-22-peat-sim-world-model-feature-schema-v1",
+  "created_by": "2026-07-22-peat-sim-build-model-dataset-v1",
+  "observation_unit": "one canonical 1 km peat cell in one month",
+  "transition_unit": "one canonical cell from month t to month t+1",
+  "identifiers": [
+    "cell_id",
+    "date",
+    "year",
+    "month_number"
+  ],
+  "canonical_geometry_metadata": [
+    "peat_m2",
+    "peat_frac"
+  ],
+  "dynamic_state": [
+    "ndvi",
+    "ndwi",
+    "vv_asc_linear",
+    "vh_asc_linear",
+    "vv_desc_linear",
+    "vh_desc_linear"
+  ],
+  "external_forcing": [
+    "rainfall_mm",
+    "temperature_c"
+  ],
+  "static_context": [
+    "peat_depth_cm",
+    "bare_peat_fraction",
+    "drainage_fraction",
+    "slope_deg",
+    "elevation_m"
+  ],
+  "next_state_targets": [
+    "ndvi",
+    "ndwi",
+    "vv_asc_linear",
+    "vh_asc_linear",
+    "vv_desc_linear",
+    "vh_desc_linear"
+  ],
+  "qa_fields_used_for_transition_build": [
+    "s2_usable",
+    "s2_qc_weight",
+    "s2_valid_peat_fraction",
+    "s2_clear_fraction",
+    "s1_valid_peat_fraction_asc",
+    "s1_valid_peat_fraction_desc",
+    "s1_observation_count_asc",
+    "s1_observation_count_desc",
+    "s1_angle_asc_deg",
+    "s1_angle_desc_deg",
+    "s1_angle_valid_peat_fraction_asc",
+    "s1_angle_valid_peat_fraction_desc",
+    "s1_available_asc",
+    "s1_available_desc"
+  ],
+  "default_model_inputs_at_t": [
+    "ndvi",
+    "ndwi",
+    "vv_asc_linear",
+    "vh_asc_linear",
+    "vv_desc_linear",
+    "vh_desc_linear",
+    "rainfall_mm",
+    "temperature_c",
+    "peat_depth_cm",
+    "bare_peat_fraction",
+    "drainage_fraction",
+    "slope_deg",
+    "elevation_m"
+  ],
+  "default_model_targets_at_t1": [
+    "ndvi_t1",
+    "ndwi_t1",
+    "vv_asc_linear_t1",
+    "vh_asc_linear_t1",
+    "vv_desc_linear_t1",
+    "vh_desc_linear_t1"
+  ],
+  "delta_targets": [
+    "delta_ndvi",
+    "delta_ndwi",
+    "delta_vv_asc_linear",
+    "delta_vh_asc_linear",
+    "delta_vv_desc_linear",
+    "delta_vh_desc_linear"
+  ],
+  "units": {
+    "ndvi": "dimensionless",
+    "ndwi": "dimensionless",
+    "vv_asc_linear": "linear radar power",
+    "vh_asc_linear": "linear radar power",
+    "vv_desc_linear": "linear radar power",
+    "vh_desc_linear": "linear radar power",
+    "rainfall_mm": "millimetres per month",
+    "temperature_c": "degrees Celsius monthly mean",
+    "peat_depth_cm": "centimetres",
+    "bare_peat_fraction": "fraction of mapped peat area",
+    "drainage_fraction": "fraction of mapped peat area",
+    "slope_deg": "degrees",
+    "elevation_m": "metres"
+  },
+  "eligibility": {
+    "transition_eligible": "consecutive month; Sentinel-2 usable at t and t+1; all six state channels finite at t and t+1; rainfall and temperature finite at t; ASC and DESC Sentinel-1 available at both endpoints",
+    "static_context_complete": "all five static context aliases are finite; this is reported but is not a hard eligibility gate because imputation must be fitted on the training period only",
+    "failure_bits": {
+      "s2_current_unusable": 1,
+      "s2_next_unusable": 2,
+      "current_state_incomplete": 4,
+      "next_state_incomplete": 8,
+      "forcing_incomplete": 16,
+      "s1_current_unavailable": 32,
+      "s1_next_unavailable": 64
+    }
+  },
+  "sample_weight_candidate": {
+    "range": [
+      0.0,
+      1.0
+    ],
+    "definition": "minimum of Sentinel-2 qc_weight_candidate at t/t+1 and the ASC/DESC Sentinel-1 valid-peat fractions at t/t+1; zero for ineligible transitions",
+    "role": "candidate sensitivity-analysis/training weight, not a mandatory filter and not fitted from validation or test data"
+  },
+  "important_exclusions": {
+    "bare_peat": "static baseline context only; never treated as an observed next-month target",
+    "actions": "no historical action field is fabricated; interventions belong in a separately labelled simulator",
+    "qa_columns": "retained for filtering, weighting and sensitivity analyses; not automatically included as default state predictors"
+  }
+}

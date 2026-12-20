@@ -1,0 +1,5 @@
+lag_months,rows_with_complete_lag,rows_total,fraction_complete,history_source
+1,208483,216564,0.9626853955412719,transitions_all current-month observations
+3,203866,216564,0.9413660626881661,transitions_all current-month observations
+6,196440,216564,0.9070759683049814,transitions_all current-month observations
+12,183990,216564,0.8495871890064831,transitions_all current-month observations

@@ -1,0 +1,3847 @@
+{
+  "status": "PASS",
+  "script_version": "2026-07-22-peat-sim-build-model-dataset-v1",
+  "schema_version": "2026-07-22-peat-sim-world-model-feature-schema-v1",
+  "generated_at_utc": "2026-07-22T09:37:08.019435+00:00",
+  "elapsed_seconds": 5.068786,
+  "project_root": "<PROJECT_ROOT>",
+  "inputs": {
+    "dynamic_panel": {
+      "path": "<PROJECT_ROOT>/data/processed/final-data-spine/dynamic_s2_s1_haduk_2018_01_to_2025_12.parquet",
+      "size_bytes": 91216958,
+      "mtime_ns": 1784665679300682598
+    },
+    "static_tables": {
+      "peat_depth": {
+        "input": {
+          "path": "<PROJECT_ROOT>/data/processed/peatmap/peat_depth_static_peat_grid.parquet",
+          "size_bytes": 192055,
+          "mtime_ns": 1784062131666866853
+        },
+        "rows": 2422,
+        "columns": [
+          "cell_id",
+          "peat_depth_mean_cm",
+          "peat_depth_median_cm",
+          "peat_depth_p10_cm",
+          "peat_depth_p90_cm",
+          "peat_depth_std_cm",
+          "peat_depth_min_cm",
+          "peat_depth_max_cm",
+          "peat_depth_valid_m2",
+          "peat_depth_valid_fraction",
+          "peat_depth_has_data",
+          "peat_depth_source_file"
+        ],
+        "peat_m2_max_abs_difference": 0.0,
+        "peat_frac_max_abs_difference": 0.0
+      },
+      "bare_peat": {
+        "input": {
+          "path": "<PROJECT_ROOT>/data/processed/peatmap/bare_peat_static_peat_grid.parquet",
+          "size_bytes": 93063,
+          "mtime_ns": 1784661544116000329
+        },
+        "rows": 2422,
+        "columns": [
+          "cell_id",
+          "bare_peat_m2",
+          "bare_peat_frac_of_peat",
+          "bare_peat_frac_of_cell",
+          "bare_peat_present",
+          "bare_peat_source_layer_count"
+        ],
+        "peat_m2_max_abs_difference": 0.0,
+        "peat_frac_max_abs_difference": 0.0
+      },
+      "drainage_gullies": {
+        "input": {
+          "path": "<PROJECT_ROOT>/data/processed/peatmap/drainage_gullies_static_peat_grid.parquet",
+          "size_bytes": 379906,
+          "mtime_ns": 1784108811755292426
+        },
+        "rows": 2422,
+        "columns": [
+          "cell_id",
+          "grip_area_m2",
+          "grip_polygon_count",
+          "grip_frac_of_peat",
+          "grip_frac_of_cell",
+          "grip_presence",
+          "grip_slope_pct",
+          "grip_drop_m",
+          "grip_mean_depth_m",
+          "grip_mean_width_m",
+          "grip_min_depth_m",
+          "grip_max_depth_m",
+          "gully_area_m2",
+          "gully_polygon_count",
+          "gully_frac_of_peat",
+          "gully_frac_of_cell",
+          "gully_presence",
+          "gully_slope_pct",
+          "gully_drop_m",
+          "gully_mean_depth_m",
+          "gully_mean_width_m",
+          "gully_min_depth_m",
+          "gully_max_depth_m",
+          "grip_or_gully_area_m2",
+          "grip_or_gully_frac_of_peat",
+          "grip_or_gully_frac_of_cell",
+          "grip_or_gully_presence"
+        ],
+        "peat_m2_max_abs_difference": 0.0,
+        "peat_frac_max_abs_difference": 0.0
+      },
+      "terrain": {
+        "input": {
+          "path": "<PROJECT_ROOT>/data/processed/terrain/terrain_static_peat_grid.parquet",
+          "size_bytes": 312114,
+          "mtime_ns": 1784115599220731805
+        },
+        "rows": 2422,
+        "columns": [
+          "cell_id",
+          "terrain_geometry_area_m2",
+          "elevation_mean_m",
+          "elevation_median_m",
+          "elevation_p10_m",
+          "elevation_p90_m",
+          "elevation_std_m",
+          "elevation_min_m",
+          "elevation_max_m",
+          "elevation_spatial_coverage",
+          "slope_mean_deg",
+          "slope_median_deg",
+          "slope_p10_deg",
+          "slope_p90_deg",
+          "slope_std_deg",
+          "slope_min_deg",
+          "slope_max_deg",
+          "slope_spatial_coverage"
+        ],
+        "peat_m2_max_abs_difference": 0.0,
+        "peat_frac_max_abs_difference": 0.0
+      }
+    }
+  },
+  "master_panel": {
+    "rows": 232512,
+    "columns": 221,
+    "cells": 2422,
+    "months": 96,
+    "date_min": "2018-01-01",
+    "date_max": "2025-12-01",
+    "duplicate_keys": 0
+  },
+  "feature_schema": {
+    "schema_version": "2026-07-22-peat-sim-world-model-feature-schema-v1",
+    "created_by": "2026-07-22-peat-sim-build-model-dataset-v1",
+    "observation_unit": "one canonical 1 km peat cell in one month",
+    "transition_unit": "one canonical cell from month t to month t+1",
+    "identifiers": [
+      "cell_id",
+      "date",
+      "year",
+      "month_number"
+    ],
+    "canonical_geometry_metadata": [
+      "peat_m2",
+      "peat_frac"
+    ],
+    "dynamic_state": [
+      "ndvi",
+      "ndwi",
+      "vv_asc_linear",
+      "vh_asc_linear",
+      "vv_desc_linear",
+      "vh_desc_linear"
+    ],
+    "external_forcing": [
+      "rainfall_mm",
+      "temperature_c"
+    ],
+    "static_context": [
+      "peat_depth_cm",
+      "bare_peat_fraction",
+      "drainage_fraction",
+      "slope_deg",
+      "elevation_m"
+    ],
+    "next_state_targets": [
+      "ndvi",
+      "ndwi",
+      "vv_asc_linear",
+      "vh_asc_linear",
+      "vv_desc_linear",
+      "vh_desc_linear"
+    ],
+    "qa_fields_used_for_transition_build": [
+      "s2_usable",
+      "s2_qc_weight",
+      "s2_valid_peat_fraction",
+      "s2_clear_fraction",
+      "s1_valid_peat_fraction_asc",
+      "s1_valid_peat_fraction_desc",
+      "s1_observation_count_asc",
+      "s1_observation_count_desc",
+      "s1_angle_asc_deg",
+      "s1_angle_desc_deg",
+      "s1_angle_valid_peat_fraction_asc",
+      "s1_angle_valid_peat_fraction_desc",
+      "s1_available_asc",
+      "s1_available_desc"
+    ],
+    "default_model_inputs_at_t": [
+      "ndvi",
+      "ndwi",
+      "vv_asc_linear",
+      "vh_asc_linear",
+      "vv_desc_linear",
+      "vh_desc_linear",
+      "rainfall_mm",
+      "temperature_c",
+      "peat_depth_cm",
+      "bare_peat_fraction",
+      "drainage_fraction",
+      "slope_deg",
+      "elevation_m"
+    ],
+    "default_model_targets_at_t1": [
+      "ndvi_t1",
+      "ndwi_t1",
+      "vv_asc_linear_t1",
+      "vh_asc_linear_t1",
+      "vv_desc_linear_t1",
+      "vh_desc_linear_t1"
+    ],
+    "delta_targets": [
+      "delta_ndvi",
+      "delta_ndwi",
+      "delta_vv_asc_linear",
+      "delta_vh_asc_linear",
+      "delta_vv_desc_linear",
+      "delta_vh_desc_linear"
+    ],
+    "units": {
+      "ndvi": "dimensionless",
+      "ndwi": "dimensionless",
+      "vv_asc_linear": "linear radar power",
+      "vh_asc_linear": "linear radar power",
+      "vv_desc_linear": "linear radar power",
+      "vh_desc_linear": "linear radar power",
+      "rainfall_mm": "millimetres per month",
+      "temperature_c": "degrees Celsius monthly mean",
+      "peat_depth_cm": "centimetres",
+      "bare_peat_fraction": "fraction of mapped peat area",
+      "drainage_fraction": "fraction of mapped peat area",
+      "slope_deg": "degrees",
+      "elevation_m": "metres"
+    },
+    "eligibility": {
+      "transition_eligible": "consecutive month; Sentinel-2 usable at t and t+1; all six state channels finite at t and t+1; rainfall and temperature finite at t; ASC and DESC Sentinel-1 available at both endpoints",
+      "static_context_complete": "all five static context aliases are finite; this is reported but is not a hard eligibility gate because imputation must be fitted on the training period only",
+      "failure_bits": {
+        "s2_current_unusable": 1,
+        "s2_next_unusable": 2,
+        "current_state_incomplete": 4,
+        "next_state_incomplete": 8,
+        "forcing_incomplete": 16,
+        "s1_current_unavailable": 32,
+        "s1_next_unavailable": 64
+      }
+    },
+    "sample_weight_candidate": {
+      "range": [
+        0.0,
+        1.0
+      ],
+      "definition": "minimum of Sentinel-2 qc_weight_candidate at t/t+1 and the ASC/DESC Sentinel-1 valid-peat fractions at t/t+1; zero for ineligible transitions",
+      "role": "candidate sensitivity-analysis/training weight, not a mandatory filter and not fitted from validation or test data"
+    },
+    "important_exclusions": {
+      "bare_peat": "static baseline context only; never treated as an observed next-month target",
+      "actions": "no historical action field is fabricated; interventions belong in a separately labelled simulator",
+      "qa_columns": "retained for filtering, weighting and sensitivity analyses; not automatically included as default state predictors"
+    }
+  },
+  "quality_control": {
+    "core_numeric_summaries": {
+      "ndvi": {
+        "count": 225495,
+        "missing": 7017,
+        "mean": 0.6091510383240631,
+        "std": 0.14680448517285125,
+        "min": -0.22971118710617103,
+        "p01": 0.2010558425917994,
+        "p05": 0.34974845657887166,
+        "median": 0.6272389960282174,
+        "p95": 0.8121500622578425,
+        "p99": 0.8610647371808687,
+        "max": 1.0
+      },
+      "ndwi": {
+        "count": 225495,
+        "missing": 7017,
+        "mean": 0.20778495258056787,
+        "std": 0.12693321482983858,
+        "min": -0.6785016182810069,
+        "p01": -0.06594518494591085,
+        "p05": 0.0003101587441547803,
+        "median": 0.20643683053784187,
+        "p95": 0.40696536544710393,
+        "p99": 0.561715258723871,
+        "max": 0.9527638255146051
+      },
+      "vv_asc_linear": {
+        "count": 232512,
+        "missing": 0,
+        "mean": 0.0706028505300096,
+        "std": 0.026862604245149344,
+        "min": 0.010416992629567782,
+        "p01": 0.031205959107412605,
+        "p05": 0.03910635639498918,
+        "median": 0.06550882299816232,
+        "p95": 0.11895935158338049,
+        "p99": 0.16302646931611733,
+        "max": 0.5922253024578095
+      },
+      "vh_asc_linear": {
+        "count": 232512,
+        "missing": 0,
+        "mean": 0.016260202746031033,
+        "std": 0.00660764841770584,
+        "min": 0.0021752313865969577,
+        "p01": 0.007438457205853181,
+        "p05": 0.009040500277096237,
+        "median": 0.014781030066619027,
+        "p95": 0.0287793956087305,
+        "p99": 0.03990553207423564,
+        "max": 0.10507075178126495
+      },
+      "vv_desc_linear": {
+        "count": 232512,
+        "missing": 0,
+        "mean": 0.06091014307231003,
+        "std": 0.0260747280520808,
+        "min": 0.012429626734071487,
+        "p01": 0.025871125244223594,
+        "p05": 0.03210590147157518,
+        "median": 0.05477094047824056,
+        "p95": 0.11126570997914097,
+        "p99": 0.151902922280555,
+        "max": 0.7629485738676364
+      },
+      "vh_desc_linear": {
+        "count": 232512,
+        "missing": 0,
+        "mean": 0.014409834422349124,
+        "std": 0.006456981416781013,
+        "min": 0.0029698592933038105,
+        "p01": 0.006026649661460164,
+        "p05": 0.007476038209367697,
+        "median": 0.012868655350538855,
+        "p95": 0.027232234037259245,
+        "p99": 0.03872620455884028,
+        "max": 0.135486451536417
+      },
+      "rainfall_mm": {
+        "count": 232512,
+        "missing": 0,
+        "mean": 113.39914573525819,
+        "std": 66.93524795852754,
+        "min": 2.086684150830484,
+        "p01": 10.469484151286563,
+        "p05": 22.590476256061702,
+        "median": 105.6182917671234,
+        "p95": 231.93341733667663,
+        "p99": 307.6670676364971,
+        "max": 489.0661748762697
+      },
+      "temperature_c": {
+        "count": 232512,
+        "missing": 0,
+        "mean": 8.988338107869229,
+        "std": 4.487451731864051,
+        "min": -0.6773450025599792,
+        "p01": 1.179196964799624,
+        "p05": 2.4990728139603067,
+        "median": 8.372644327540035,
+        "p95": 15.997679133124025,
+        "p99": 17.062473984560853,
+        "max": 19.124189304902426
+      },
+      "peat_depth_cm": {
+        "count": 232512,
+        "missing": 0,
+        "mean": 59.58925081866176,
+        "std": 37.74535382201604,
+        "min": 10.0,
+        "p01": 11.475738901841012,
+        "p05": 17.58254792405036,
+        "median": 49.18075116404415,
+        "p95": 142.8630896919065,
+        "p99": 182.63991884984569,
+        "max": 245.09275369530027
+      },
+      "bare_peat_fraction": {
+        "count": 232512,
+        "missing": 0,
+        "mean": 0.007970028738186257,
+        "std": 0.02089230205611708,
+        "min": 0.0,
+        "p01": 0.0,
+        "p05": 0.0,
+        "median": 0.0006354599573464284,
+        "p95": 0.043277637577336374,
+        "p99": 0.08399418604651163,
+        "max": 0.416328125
+      },
+      "drainage_fraction": {
+        "count": 232512,
+        "missing": 0,
+        "mean": 0.03488128205112903,
+        "std": 0.037789895944774145,
+        "min": 0.0,
+        "p01": 0.0,
+        "p05": 0.0,
+        "median": 0.02824275927947604,
+        "p95": 0.1011221182448118,
+        "p99": 0.1522396117984611,
+        "max": 0.46923526440869606
+      },
+      "slope_deg": {
+        "count": 232512,
+        "missing": 0,
+        "mean": 6.815594811246147,
+        "std": 3.292065848378448,
+        "min": 0.22647958993911743,
+        "p01": 1.2744572162628174,
+        "p05": 2.3070826530456543,
+        "median": 6.414989689788375,
+        "p95": 12.854581943682126,
+        "p99": 16.797191619873047,
+        "max": 22.944858932495116
+      },
+      "elevation_m": {
+        "count": 232512,
+        "missing": 0,
+        "mean": 337.58386441993895,
+        "std": 78.01469081787347,
+        "min": 106.69999694824219,
+        "p01": 160.31538625863882,
+        "p05": 223.56516441503192,
+        "median": 330.67047322087075,
+        "p95": 481.8978918688286,
+        "p99": 551.5252254823566,
+        "max": 625.839700496
+      },
+      "s2_qc_weight": {
+        "count": 225495,
+        "missing": 7017,
+        "mean": 0.24923359884168345,
+        "std": 0.1426288207928117,
+        "min": 6.602784447676498e-10,
+        "p01": 0.00036181290931185914,
+        "p05": 0.03747686873073476,
+        "median": 0.23260073260073258,
+        "p95": 0.5156347745564291,
+        "p99": 0.6343595343985066,
+        "max": 0.8333333333333334
+      },
+      "s2_valid_peat_fraction": {
+        "count": 232512,
+        "missing": 0,
+        "mean": 0.9229142824768958,
+        "std": 0.23539891244506786,
+        "min": 0.0,
+        "p01": 0.0,
+        "p05": 0.17601326646652193,
+        "median": 1.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "max": 1.0
+      },
+      "s1_valid_peat_fraction_asc": {
+        "count": 232512,
+        "missing": 0,
+        "mean": 1.0000000000000004,
+        "std": 2.1820036351466688e-14,
+        "min": 0.99999999999981,
+        "p01": 0.9999999999999961,
+        "p05": 1.0,
+        "median": 1.0,
+        "p95": 1.0,
+        "p99": 1.0000000000000075,
+        "max": 1.0000000000010179
+      },
+      "s1_valid_peat_fraction_desc": {
+        "count": 232512,
+        "missing": 0,
+        "mean": 1.0000000000000004,
+        "std": 2.1820036351466688e-14,
+        "min": 0.99999999999981,
+        "p01": 0.9999999999999961,
+        "p05": 1.0,
+        "median": 1.0,
+        "p95": 1.0,
+        "p99": 1.0000000000000075,
+        "max": 1.0000000000010179
+      },
+      "s1_observation_count_asc": {
+        "count": 232512,
+        "missing": 0,
+        "mean": 8.271632969069742,
+        "std": 3.5317479052643463,
+        "min": 2.999999999999997,
+        "p01": 3.0,
+        "p05": 5.0,
+        "median": 9.0,
+        "p95": 16.0,
+        "p99": 20.0,
+        "max": 20.201117318435752
+      },
+      "s1_observation_count_desc": {
+        "count": 232512,
+        "missing": 0,
+        "mean": 6.852090188988362,
+        "std": 3.712599901813921,
+        "min": 2.0,
+        "p01": 2.0,
+        "p05": 2.0,
+        "median": 5.0,
+        "p95": 11.0,
+        "p99": 20.0,
+        "max": 22.075044565828986
+      }
+    },
+    "core_missingness_by_year": {
+      "2018": {
+        "ndvi": {
+          "missing": 962,
+          "fraction": 0.033099366914395814
+        },
+        "ndwi": {
+          "missing": 962,
+          "fraction": 0.033099366914395814
+        },
+        "vv_asc_linear": {
+          "missing": 0,
+          "fraction": 0.0
+        },
+        "vh_asc_linear": {
+          "missing": 0,
+          "fraction": 0.0
+        },
+        "vv_desc_linear": {
+          "missing": 0,
+          "fraction": 0.0
+        },
+        "vh_desc_linear": {
+          "missing": 0,
+          "fraction": 0.0
+        },
+        "rainfall_mm": {
+          "missing": 0,
+          "fraction": 0.0
+        },
+        "temperature_c": {
+          "missing": 0,
+          "fraction": 0.0
+        }
+      },
+      "2019": {
+        "ndvi": {
+          "missing": 684,
+          "fraction": 0.023534269199009084
+        },
+        "ndwi": {
+          "missing": 684,
+          "fraction": 0.023534269199009084
+        },
+        "vv_asc_linear": {
+          "missing": 0,
+          "fraction": 0.0
+        },
+        "vh_asc_linear": {
+          "missing": 0,
+          "fraction": 0.0
+        },
+        "vv_desc_linear": {
+          "missing": 0,
+          "fraction": 0.0
+        },
+        "vh_desc_linear": {
+          "missing": 0,
+          "fraction": 0.0
+        },
+        "rainfall_mm": {
+          "missing": 0,
+          "fraction": 0.0
+        },
+        "temperature_c": {
+          "missing": 0,
+          "fraction": 0.0
+        }
+      },
+      "2020": {
+        "ndvi": {
+          "missing": 1712,
+          "fraction": 0.05890448665015139
+        },
+        "ndwi": {
+          "missing": 1712,
+          "fraction": 0.05890448665015139
+        },
+        "vv_asc_linear": {
+          "missing": 0,
+          "fraction": 0.0
+        },
+        "vh_asc_linear": {
+          "missing": 0,
+          "fraction": 0.0
+        },
+        "vv_desc_linear": {
+          "missing": 0,
+          "fraction": 0.0
+        },
+        "vh_desc_linear": {
+          "missing": 0,
+          "fraction": 0.0
+        },
+        "rainfall_mm": {
+          "missing": 0,
+          "fraction": 0.0
+        },
+        "temperature_c": {
+          "missing": 0,
+          "fraction": 0.0
+        }
+      },
+      "2021": {
+        "ndvi": {
+          "missing": 682,
+          "fraction": 0.023465455546380402
+        },
+        "ndwi": {
+          "missing": 682,
+          "fraction": 0.023465455546380402
+        },
+        "vv_asc_linear": {
+          "missing": 0,
+          "fraction": 0.0
+        },
+        "vh_asc_linear": {
+          "missing": 0,
+          "fraction": 0.0
+        },
+        "vv_desc_linear": {
+          "missing": 0,
+          "fraction": 0.0
+        },
+        "vh_desc_linear": {
+          "missing": 0,
+          "fraction": 0.0
+        },
+        "rainfall_mm": {
+          "missing": 0,
+          "fraction": 0.0
+        },
+        "temperature_c": {
+          "missing": 0,
+          "fraction": 0.0
+        }
+      },
+      "2022": {
+        "ndvi": {
+          "missing": 654,
+          "fraction": 0.02250206440957886
+        },
+        "ndwi": {
+          "missing": 654,
+          "fraction": 0.02250206440957886
+        },
+        "vv_asc_linear": {
+          "missing": 0,
+          "fraction": 0.0
+        },
+        "vh_asc_linear": {
+          "missing": 0,
+          "fraction": 0.0
+        },
+        "vv_desc_linear": {
+          "missing": 0,
+          "fraction": 0.0
+        },
+        "vh_desc_linear": {
+          "missing": 0,
+          "fraction": 0.0
+        },
+        "rainfall_mm": {
+          "missing": 0,
+          "fraction": 0.0
+        },
+        "temperature_c": {
+          "missing": 0,
+          "fraction": 0.0
+        }
+      },
+      "2023": {
+        "ndvi": {
+          "missing": 1104,
+          "fraction": 0.037985136251032205
+        },
+        "ndwi": {
+          "missing": 1104,
+          "fraction": 0.037985136251032205
+        },
+        "vv_asc_linear": {
+          "missing": 0,
+          "fraction": 0.0
+        },
+        "vh_asc_linear": {
+          "missing": 0,
+          "fraction": 0.0
+        },
+        "vv_desc_linear": {
+          "missing": 0,
+          "fraction": 0.0
+        },
+        "vh_desc_linear": {
+          "missing": 0,
+          "fraction": 0.0
+        },
+        "rainfall_mm": {
+          "missing": 0,
+          "fraction": 0.0
+        },
+        "temperature_c": {
+          "missing": 0,
+          "fraction": 0.0
+        }
+      },
+      "2024": {
+        "ndvi": {
+          "missing": 916,
+          "fraction": 0.03151665290393614
+        },
+        "ndwi": {
+          "missing": 916,
+          "fraction": 0.03151665290393614
+        },
+        "vv_asc_linear": {
+          "missing": 0,
+          "fraction": 0.0
+        },
+        "vh_asc_linear": {
+          "missing": 0,
+          "fraction": 0.0
+        },
+        "vv_desc_linear": {
+          "missing": 0,
+          "fraction": 0.0
+        },
+        "vh_desc_linear": {
+          "missing": 0,
+          "fraction": 0.0
+        },
+        "rainfall_mm": {
+          "missing": 0,
+          "fraction": 0.0
+        },
+        "temperature_c": {
+          "missing": 0,
+          "fraction": 0.0
+        }
+      },
+      "2025": {
+        "ndvi": {
+          "missing": 303,
+          "fraction": 0.010425268373245252
+        },
+        "ndwi": {
+          "missing": 303,
+          "fraction": 0.010425268373245252
+        },
+        "vv_asc_linear": {
+          "missing": 0,
+          "fraction": 0.0
+        },
+        "vh_asc_linear": {
+          "missing": 0,
+          "fraction": 0.0
+        },
+        "vv_desc_linear": {
+          "missing": 0,
+          "fraction": 0.0
+        },
+        "vh_desc_linear": {
+          "missing": 0,
+          "fraction": 0.0
+        },
+        "rainfall_mm": {
+          "missing": 0,
+          "fraction": 0.0
+        },
+        "temperature_c": {
+          "missing": 0,
+          "fraction": 0.0
+        }
+      }
+    },
+    "all_column_missingness": {
+      "cell_id": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "date": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "year": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "month_number": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "peat_m2": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "peat_frac": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "ndvi": {
+        "missing": 7017,
+        "fraction": 0.030179087530966143
+      },
+      "ndwi": {
+        "missing": 7017,
+        "fraction": 0.030179087530966143
+      },
+      "vv_asc_linear": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "vh_asc_linear": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "vv_desc_linear": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "vh_desc_linear": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "rainfall_mm": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "temperature_c": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "peat_depth_cm": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "bare_peat_fraction": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "drainage_fraction": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "slope_deg": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "elevation_m": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_usable": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_qc_weight": {
+        "missing": 7017,
+        "fraction": 0.030179087530966143
+      },
+      "s2_valid_peat_fraction": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_clear_fraction": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s1_valid_peat_fraction_asc": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s1_valid_peat_fraction_desc": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s1_observation_count_asc": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s1_observation_count_desc": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s1_angle_asc_deg": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s1_angle_desc_deg": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s1_angle_valid_peat_fraction_asc": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s1_angle_valid_peat_fraction_desc": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s1_available_asc": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s1_available_desc": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_geometry_area_m2": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_B2_sr_mean": {
+        "missing": 7017,
+        "fraction": 0.030179087530966143
+      },
+      "s2_B2_sr_valid_pixel_equivalents": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_B2_sr_valid_area_m2": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_B4_sr_mean": {
+        "missing": 7017,
+        "fraction": 0.030179087530966143
+      },
+      "s2_B4_sr_valid_pixel_equivalents": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_B4_sr_valid_area_m2": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_B8_sr_mean": {
+        "missing": 7017,
+        "fraction": 0.030179087530966143
+      },
+      "s2_B8_sr_valid_pixel_equivalents": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_B8_sr_valid_area_m2": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_B11_sr_mean": {
+        "missing": 7017,
+        "fraction": 0.030179087530966143
+      },
+      "s2_B11_sr_valid_pixel_equivalents": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_B11_sr_valid_area_m2": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_NDVI_mean": {
+        "missing": 7017,
+        "fraction": 0.030179087530966143
+      },
+      "s2_NDVI_valid_pixel_equivalents": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_NDVI_valid_area_m2": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_NDWI_mean": {
+        "missing": 7017,
+        "fraction": 0.030179087530966143
+      },
+      "s2_NDWI_valid_pixel_equivalents": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_NDWI_valid_area_m2": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_clear_count_mean": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_clear_count_valid_pixel_equivalents": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_clear_count_valid_area_m2": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_available_count_mean": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_available_count_valid_pixel_equivalents": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_available_count_valid_area_m2": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_NDVI_common_mask_mean": {
+        "missing": 7017,
+        "fraction": 0.030179087530966143
+      },
+      "s2_NDWI_common_mask_mean": {
+        "missing": 7017,
+        "fraction": 0.030179087530966143
+      },
+      "s2_core_common_valid_area_m2": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_core_common_valid_pixel_equivalents": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_core_common_valid_peat_fraction": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_core_common_retention_of_NDVI": {
+        "missing": 7017,
+        "fraction": 0.030179087530966143
+      },
+      "s2_core_common_retention_of_NDWI": {
+        "missing": 7017,
+        "fraction": 0.030179087530966143
+      },
+      "s2_core_mask_symmetric_difference_area_m2": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_core_mask_symmetric_difference_fraction_of_peat": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_core_mask_symmetric_difference_fraction_of_union": {
+        "missing": 7017,
+        "fraction": 0.030179087530966143
+      },
+      "s2_all_spectral_common_valid_area_m2": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_all_spectral_common_valid_peat_fraction": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_B2_sr_and_NDVI_common_area_m2": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_B2_sr_mask_difference_from_NDVI_area_m2": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_B2_sr_mask_difference_from_NDVI_fraction_of_peat": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_B2_sr_all_spectral_common_mean": {
+        "missing": 7017,
+        "fraction": 0.030179087530966143
+      },
+      "s2_B4_sr_and_NDVI_common_area_m2": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_B4_sr_mask_difference_from_NDVI_area_m2": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_B4_sr_mask_difference_from_NDVI_fraction_of_peat": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_B4_sr_all_spectral_common_mean": {
+        "missing": 7017,
+        "fraction": 0.030179087530966143
+      },
+      "s2_B8_sr_and_NDVI_common_area_m2": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_B8_sr_mask_difference_from_NDVI_area_m2": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_B8_sr_mask_difference_from_NDVI_fraction_of_peat": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_B8_sr_all_spectral_common_mean": {
+        "missing": 7017,
+        "fraction": 0.030179087530966143
+      },
+      "s2_B11_sr_and_NDVI_common_area_m2": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_B11_sr_mask_difference_from_NDVI_area_m2": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_B11_sr_mask_difference_from_NDVI_fraction_of_peat": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_B11_sr_all_spectral_common_mean": {
+        "missing": 7017,
+        "fraction": 0.030179087530966143
+      },
+      "s2_NDVI_and_NDVI_common_area_m2": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_NDVI_mask_difference_from_NDVI_area_m2": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_NDVI_mask_difference_from_NDVI_fraction_of_peat": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_NDVI_all_spectral_common_mean": {
+        "missing": 7017,
+        "fraction": 0.030179087530966143
+      },
+      "s2_NDWI_and_NDVI_common_area_m2": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_NDWI_mask_difference_from_NDVI_area_m2": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_NDWI_mask_difference_from_NDVI_fraction_of_peat": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_NDWI_all_spectral_common_mean": {
+        "missing": 7017,
+        "fraction": 0.030179087530966143
+      },
+      "s2_year": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_month": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_source_tile_count": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_spectral_valid_peat_fraction": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_has_available_data": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_has_spectral_data": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_has_common_core_data": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_month_status": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_month_model_usable": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_month_core_mask_mismatch_fraction": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_month_p99_cell_core_mask_mismatch_fraction": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_month_max_cell_core_mask_mismatch_fraction": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_data_version": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_model_value_method": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_month_error_type": {
+        "missing": 232512,
+        "fraction": 1.0
+      },
+      "s2_month_error_message": {
+        "missing": 232512,
+        "fraction": 1.0
+      },
+      "s2_usable_for_core_model": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s2_NDVI_model_mean": {
+        "missing": 7017,
+        "fraction": 0.030179087530966143
+      },
+      "s2_NDWI_model_mean": {
+        "missing": 7017,
+        "fraction": 0.030179087530966143
+      },
+      "s2_qc_weight_candidate": {
+        "missing": 7017,
+        "fraction": 0.030179087530966143
+      },
+      "s1_VV_ASC_linear_peat_mean": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s1_VH_ASC_linear_peat_mean": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s1_VV_ASC_db_peat_mean": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s1_VH_ASC_db_peat_mean": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s1_VV_minus_VH_ASC_db": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s1_backscatter_observation_count_ASC_peat_mean": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s1_backscatter_observation_count_ASC_valid_area_mean": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s1_backscatter_valid_area_ASC_m2": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s1_backscatter_valid_pixel_equivalents_ASC": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s1_backscatter_valid_peat_fraction_ASC": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s1_has_backscatter_ASC": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s1_angle_ASC_deg_peat_mean": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s1_angle_observation_count_ASC_peat_mean": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s1_angle_observation_count_ASC_valid_area_mean": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s1_angle_valid_area_ASC_m2": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s1_angle_valid_pixel_equivalents_ASC": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s1_angle_valid_peat_fraction_ASC": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s1_has_angle_ASC": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s1_VV_DESC_linear_peat_mean": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s1_VH_DESC_linear_peat_mean": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s1_VV_DESC_db_peat_mean": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s1_VH_DESC_db_peat_mean": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s1_VV_minus_VH_DESC_db": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s1_backscatter_observation_count_DESC_peat_mean": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s1_backscatter_observation_count_DESC_valid_area_mean": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s1_backscatter_valid_area_DESC_m2": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s1_backscatter_valid_pixel_equivalents_DESC": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s1_backscatter_valid_peat_fraction_DESC": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s1_has_backscatter_DESC": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s1_angle_DESC_deg_peat_mean": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s1_angle_observation_count_DESC_peat_mean": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s1_angle_observation_count_DESC_valid_area_mean": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s1_angle_valid_area_DESC_m2": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s1_angle_valid_pixel_equivalents_DESC": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s1_angle_valid_peat_fraction_DESC": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s1_has_angle_DESC": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s1_S1_any_orbit_backscatter_valid_area_m2": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s1_S1_both_orbits_backscatter_valid_area_m2": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s1_S1_both_orbits_backscatter_valid_peat_fraction": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s1_S1_ASC_backscatter_retention_in_both_orbits": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s1_S1_DESC_backscatter_retention_in_both_orbits": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "s1_S1_orbit_backscatter_mask_symmetric_difference_area_m2": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "haduk_rainfall_mm": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "haduk_rainfall_spatial_coverage": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "haduk_rainfall_source_file": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "haduk_tas_c": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "haduk_tas_spatial_coverage": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "haduk_tas_source_file": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "peat_depth_mean_cm": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "peat_depth_median_cm": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "peat_depth_p10_cm": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "peat_depth_p90_cm": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "peat_depth_std_cm": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "peat_depth_min_cm": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "peat_depth_max_cm": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "peat_depth_valid_m2": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "peat_depth_valid_fraction": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "peat_depth_has_data": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "peat_depth_source_file": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "bare_peat_m2": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "bare_peat_frac_of_peat": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "bare_peat_frac_of_cell": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "bare_peat_present": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "bare_peat_source_layer_count": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "grip_area_m2": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "grip_polygon_count": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "grip_frac_of_peat": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "grip_frac_of_cell": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "grip_presence": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "grip_slope_pct": {
+        "missing": 100608,
+        "fraction": 0.43270024772914945
+      },
+      "grip_drop_m": {
+        "missing": 100224,
+        "fraction": 0.4310487200660611
+      },
+      "grip_mean_depth_m": {
+        "missing": 89856,
+        "fraction": 0.3864574731626755
+      },
+      "grip_mean_width_m": {
+        "missing": 89856,
+        "fraction": 0.3864574731626755
+      },
+      "grip_min_depth_m": {
+        "missing": 89856,
+        "fraction": 0.3864574731626755
+      },
+      "grip_max_depth_m": {
+        "missing": 89856,
+        "fraction": 0.3864574731626755
+      },
+      "gully_area_m2": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "gully_polygon_count": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "gully_frac_of_peat": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "gully_frac_of_cell": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "gully_presence": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "gully_slope_pct": {
+        "missing": 76800,
+        "fraction": 0.33030553261767137
+      },
+      "gully_drop_m": {
+        "missing": 76800,
+        "fraction": 0.33030553261767137
+      },
+      "gully_mean_depth_m": {
+        "missing": 74976,
+        "fraction": 0.3224607762180017
+      },
+      "gully_mean_width_m": {
+        "missing": 74976,
+        "fraction": 0.3224607762180017
+      },
+      "gully_min_depth_m": {
+        "missing": 74976,
+        "fraction": 0.3224607762180017
+      },
+      "gully_max_depth_m": {
+        "missing": 74976,
+        "fraction": 0.3224607762180017
+      },
+      "grip_or_gully_area_m2": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "grip_or_gully_frac_of_peat": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "grip_or_gully_frac_of_cell": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "grip_or_gully_presence": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "terrain_geometry_area_m2": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "elevation_mean_m": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "elevation_median_m": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "elevation_p10_m": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "elevation_p90_m": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "elevation_std_m": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "elevation_min_m": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "elevation_max_m": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "elevation_spatial_coverage": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "slope_mean_deg": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "slope_median_deg": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "slope_p10_deg": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "slope_p90_deg": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "slope_std_deg": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "slope_min_deg": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "slope_max_deg": {
+        "missing": 0,
+        "fraction": 0.0
+      },
+      "slope_spatial_coverage": {
+        "missing": 0,
+        "fraction": 0.0
+      }
+    },
+    "static_maximum_unique_values_per_cell": {
+      "peat_depth_cm": 1,
+      "bare_peat_fraction": 1,
+      "drainage_fraction": 1,
+      "slope_deg": 1,
+      "elevation_m": 1
+    }
+  },
+  "transitions": {
+    "all_rows": 230090,
+    "eligible_rows": 216564,
+    "eligible_fraction": 0.9412143074449129,
+    "eligibility_failure_bit_counts_nonexclusive": {
+      "s2_current_unusable": 6993,
+      "s2_next_unusable": 7017,
+      "current_state_incomplete": 6993,
+      "next_state_incomplete": 7017,
+      "forcing_incomplete": 0,
+      "s1_current_unavailable": 0,
+      "s1_next_unavailable": 0
+    },
+    "eligibility_funnel": {
+      "all_consecutive": 230090,
+      "s2_usable_at_both_endpoints": 216564,
+      "state_complete_at_both_endpoints": 216564,
+      "forcing_complete": 230090,
+      "s1_available_at_both_endpoints": 230090,
+      "transition_eligible": 216564,
+      "eligible_with_complete_static_context": 216564
+    },
+    "sample_weight_candidate": {
+      "count": 216564,
+      "missing": 0,
+      "mean": 0.17133781518221478,
+      "std": 0.10700699930376126,
+      "min": 6.602784447676498e-10,
+      "p01": 4.112132564035961e-05,
+      "p05": 0.006573724787888026,
+      "median": 0.1653061224489796,
+      "p95": 0.3704504492722658,
+      "p99": 0.48802154915949153,
+      "max": 0.6666666666666666
+    },
+    "static_context_complete_all_transitions": 230090
+  },
+  "outputs": {
+    "master_panel": {
+      "path": "<PROJECT_ROOT>/data/processed/final-data-spine/.model_dataset_staging_cac0e69b0d714838890f497a2d8cf3ab/master_panel_2018_01_to_2025_12.parquet",
+      "size_bytes": 96722981,
+      "mtime_ns": 1784713030290765182,
+      "sha256": "b727337c80b1bbb4105d2aa540fe14c3dee486f9381b3f0a732ea69bf841d9f6",
+      "final_path": "<PROJECT_ROOT>/data/processed/final-data-spine/master_panel_2018_01_to_2025_12.parquet",
+      "rows": 232512,
+      "columns": 221
+    },
+    "transitions_all": {
+      "path": "<PROJECT_ROOT>/data/processed/final-data-spine/.model_dataset_staging_cac0e69b0d714838890f497a2d8cf3ab/transitions_all.parquet",
+      "size_bytes": 55926036,
+      "mtime_ns": 1784713031346860143,
+      "sha256": "6fcb5cc29b5aacf14b1b9103e230ae710b8b3b28bbd8851c2bfbe0eda0cbb229",
+      "final_path": "<PROJECT_ROOT>/data/processed/final-data-spine/transitions_all.parquet",
+      "rows": 230090,
+      "columns": 68
+    },
+    "transitions_eligible": {
+      "path": "<PROJECT_ROOT>/data/processed/final-data-spine/.model_dataset_staging_cac0e69b0d714838890f497a2d8cf3ab/transitions_eligible.parquet",
+      "size_bytes": 53574096,
+      "mtime_ns": 1784713032203667687,
+      "sha256": "55d8f09de0945c60bdaa51a3906fd6fe8c2f6cf94d479c50e46a75a52dd0f71b",
+      "final_path": "<PROJECT_ROOT>/data/processed/final-data-spine/transitions_eligible.parquet",
+      "rows": 216564,
+      "columns": 68
+    },
+    "feature_schema": {
+      "path": "<PROJECT_ROOT>/data/processed/final-data-spine/.model_dataset_staging_cac0e69b0d714838890f497a2d8cf3ab/model_feature_schema.json",
+      "size_bytes": 3979,
+      "mtime_ns": 1784713032214171068,
+      "sha256": "a5a4e7172e7beb99a9ec59455758d04b2cefe4569d7f7adac539c6f83782cea2",
+      "final_path": "<PROJECT_ROOT>/data/processed/final-data-spine/model_feature_schema.json"
+    },
+    "build_report": {
+      "final_path": "<PROJECT_ROOT>/data/processed/final-data-spine/model_dataset_build_report.json"
+    }
+  },
+  "checks": [
+    {
+      "name": "Dynamic spine exists",
+      "passed": true,
+      "severity": "hard",
+      "detail": "<PROJECT_ROOT>/data/processed/final-data-spine/dynamic_s2_s1_haduk_2018_01_to_2025_12.parquet"
+    },
+    {
+      "name": "Dynamic panel contains every required column",
+      "passed": true,
+      "severity": "hard",
+      "detail": "missing=[]"
+    },
+    {
+      "name": "Dynamic panel dates are parseable",
+      "passed": true,
+      "severity": "hard",
+      "detail": "invalid=0"
+    },
+    {
+      "name": "Dynamic panel has the expected row count",
+      "passed": true,
+      "severity": "hard",
+      "detail": "found=232,512; expected=232,512"
+    },
+    {
+      "name": "Dynamic panel has exactly 2,422 cells",
+      "passed": true,
+      "severity": "hard",
+      "detail": "found=2,422"
+    },
+    {
+      "name": "Dynamic panel has no duplicate cell-month keys",
+      "passed": true,
+      "severity": "hard",
+      "detail": "duplicates=0"
+    },
+    {
+      "name": "Every dynamic-panel cell ID has canonical BNG-grid form",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "Dynamic panel contains exactly January 2018 to December 2025",
+      "passed": true,
+      "severity": "hard",
+      "detail": "months=96"
+    },
+    {
+      "name": "Every cell has exactly 96 monthly rows",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "Every month has exactly 2,422 rows",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "Dynamic-panel year agrees with date",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "Dynamic-panel month_number agrees with date",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "Every dynamic row has positive peat area",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "Dynamic peat fractions lie in [0, 1]",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "Peat metadata is constant within each dynamic cell",
+      "passed": true,
+      "severity": "hard",
+      "detail": "unique_rows=2,422"
+    },
+    {
+      "name": "peat_depth input exists",
+      "passed": true,
+      "severity": "hard",
+      "detail": "<PROJECT_ROOT>/data/processed/peatmap/peat_depth_static_peat_grid.parquet"
+    },
+    {
+      "name": "peat_depth contains every required column",
+      "passed": true,
+      "severity": "hard",
+      "detail": "missing=[]"
+    },
+    {
+      "name": "peat_depth has exactly 2,422 rows",
+      "passed": true,
+      "severity": "hard",
+      "detail": "found=2,422"
+    },
+    {
+      "name": "peat_depth has one row per cell",
+      "passed": true,
+      "severity": "hard",
+      "detail": "duplicates=0"
+    },
+    {
+      "name": "peat_depth cell IDs exactly match the dynamic panel",
+      "passed": true,
+      "severity": "hard",
+      "detail": "missing=0; extra=0"
+    },
+    {
+      "name": "peat_depth peat_m2 agrees with the dynamic panel",
+      "passed": true,
+      "severity": "hard",
+      "detail": "max_abs_difference=0"
+    },
+    {
+      "name": "peat_depth peat_frac agrees with the dynamic panel",
+      "passed": true,
+      "severity": "hard",
+      "detail": "max_abs_difference=0"
+    },
+    {
+      "name": "peat_depth_mean_cm is non-negative where present",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "peat_depth_median_cm is non-negative where present",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "peat_depth_p10_cm is non-negative where present",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "peat_depth_p90_cm is non-negative where present",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "peat_depth_std_cm is non-negative where present",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "peat_depth_min_cm is non-negative where present",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "peat_depth_max_cm is non-negative where present",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "peat_depth_valid_m2 is non-negative where present",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "peat_depth_valid_fraction lies in [0, 1]",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "Peat-depth valid area does not exceed peat area",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "peat_depth_has_data agrees with peat_depth_mean_cm availability",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "Peat-depth summary quantiles are ordered",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "bare_peat input exists",
+      "passed": true,
+      "severity": "hard",
+      "detail": "<PROJECT_ROOT>/data/processed/peatmap/bare_peat_static_peat_grid.parquet"
+    },
+    {
+      "name": "bare_peat contains every required column",
+      "passed": true,
+      "severity": "hard",
+      "detail": "missing=[]"
+    },
+    {
+      "name": "bare_peat has exactly 2,422 rows",
+      "passed": true,
+      "severity": "hard",
+      "detail": "found=2,422"
+    },
+    {
+      "name": "bare_peat has one row per cell",
+      "passed": true,
+      "severity": "hard",
+      "detail": "duplicates=0"
+    },
+    {
+      "name": "bare_peat cell IDs exactly match the dynamic panel",
+      "passed": true,
+      "severity": "hard",
+      "detail": "missing=0; extra=0"
+    },
+    {
+      "name": "bare_peat peat_m2 agrees with the dynamic panel",
+      "passed": true,
+      "severity": "hard",
+      "detail": "max_abs_difference=0"
+    },
+    {
+      "name": "bare_peat peat_frac agrees with the dynamic panel",
+      "passed": true,
+      "severity": "hard",
+      "detail": "max_abs_difference=0"
+    },
+    {
+      "name": "Bare-peat area is non-negative",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "Bare-peat area does not exceed peat area",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "bare_peat_frac_of_peat lies in [0, 1]",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "bare_peat_frac_of_cell lies in [0, 1]",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "bare_peat_present agrees with positive area",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "Bare-peat fraction of peat agrees with area ratio",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "Bare-peat source-layer counts are non-negative",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "drainage_gullies input exists",
+      "passed": true,
+      "severity": "hard",
+      "detail": "<PROJECT_ROOT>/data/processed/peatmap/drainage_gullies_static_peat_grid.parquet"
+    },
+    {
+      "name": "drainage_gullies contains every required column",
+      "passed": true,
+      "severity": "hard",
+      "detail": "missing=[]"
+    },
+    {
+      "name": "drainage_gullies has exactly 2,422 rows",
+      "passed": true,
+      "severity": "hard",
+      "detail": "found=2,422"
+    },
+    {
+      "name": "drainage_gullies has one row per cell",
+      "passed": true,
+      "severity": "hard",
+      "detail": "duplicates=0"
+    },
+    {
+      "name": "drainage_gullies cell IDs exactly match the dynamic panel",
+      "passed": true,
+      "severity": "hard",
+      "detail": "missing=0; extra=0"
+    },
+    {
+      "name": "drainage_gullies peat_m2 agrees with the dynamic panel",
+      "passed": true,
+      "severity": "hard",
+      "detail": "max_abs_difference=0"
+    },
+    {
+      "name": "drainage_gullies peat_frac agrees with the dynamic panel",
+      "passed": true,
+      "severity": "hard",
+      "detail": "max_abs_difference=0"
+    },
+    {
+      "name": "grip_area_m2 is non-negative",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "grip_area_m2 does not exceed peat area",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "grip_frac_of_peat lies in [0, 1]",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "grip_frac_of_cell lies in [0, 1]",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "grip_presence agrees with positive area",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "gully_area_m2 is non-negative",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "gully_area_m2 does not exceed peat area",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "gully_frac_of_peat lies in [0, 1]",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "gully_frac_of_cell lies in [0, 1]",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "gully_presence agrees with positive area",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "grip_or_gully_area_m2 is non-negative",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "grip_or_gully_area_m2 does not exceed peat area",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "grip_or_gully_frac_of_peat lies in [0, 1]",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "grip_or_gully_frac_of_cell lies in [0, 1]",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "grip_or_gully_presence agrees with positive area",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "Combined drainage area is at least each individual area",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "Combined drainage area does not double-count overlaps",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "grip_polygon_count is non-negative",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "grip_slope_pct is non-negative where present",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "grip_drop_m is non-negative where present",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "grip_mean_depth_m is non-negative where present",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "grip_mean_width_m is non-negative where present",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "grip_min_depth_m is non-negative where present",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "grip_max_depth_m is non-negative where present",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "gully_polygon_count is non-negative",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "gully_slope_pct is non-negative where present",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "gully_drop_m is non-negative where present",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "gully_mean_depth_m is non-negative where present",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "gully_mean_width_m is non-negative where present",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "gully_min_depth_m is non-negative where present",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "gully_max_depth_m is non-negative where present",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "terrain input exists",
+      "passed": true,
+      "severity": "hard",
+      "detail": "<PROJECT_ROOT>/data/processed/terrain/terrain_static_peat_grid.parquet"
+    },
+    {
+      "name": "terrain contains every required column",
+      "passed": true,
+      "severity": "hard",
+      "detail": "missing=[]"
+    },
+    {
+      "name": "terrain has exactly 2,422 rows",
+      "passed": true,
+      "severity": "hard",
+      "detail": "found=2,422"
+    },
+    {
+      "name": "terrain has one row per cell",
+      "passed": true,
+      "severity": "hard",
+      "detail": "duplicates=0"
+    },
+    {
+      "name": "terrain cell IDs exactly match the dynamic panel",
+      "passed": true,
+      "severity": "hard",
+      "detail": "missing=0; extra=0"
+    },
+    {
+      "name": "terrain peat_m2 agrees with the dynamic panel",
+      "passed": true,
+      "severity": "hard",
+      "detail": "max_abs_difference=0"
+    },
+    {
+      "name": "terrain peat_frac agrees with the dynamic panel",
+      "passed": true,
+      "severity": "hard",
+      "detail": "max_abs_difference=0"
+    },
+    {
+      "name": "elevation_spatial_coverage lies in [0, 1]",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "elevation_spatial_coverage is at least 99% for every cell",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "slope_spatial_coverage lies in [0, 1]",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "slope_spatial_coverage is at least 99% for every cell",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "Every cell has a mean elevation",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "slope_mean_deg lies in [0, 90] degrees",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "slope_median_deg lies in [0, 90] degrees",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "slope_p10_deg lies in [0, 90] degrees",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "slope_p90_deg lies in [0, 90] degrees",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "slope_min_deg lies in [0, 90] degrees",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "slope_max_deg lies in [0, 90] degrees",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "Elevation summary quantiles are ordered",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "bare_peat has no non-key column collisions with earlier static tables",
+      "passed": true,
+      "severity": "hard",
+      "detail": "collisions=[]"
+    },
+    {
+      "name": "Every static cell has a bare_peat match",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "drainage_gullies has no non-key column collisions with earlier static tables",
+      "passed": true,
+      "severity": "hard",
+      "detail": "collisions=[]"
+    },
+    {
+      "name": "Every static cell has a drainage_gullies match",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "terrain has no non-key column collisions with earlier static tables",
+      "passed": true,
+      "severity": "hard",
+      "detail": "collisions=[]"
+    },
+    {
+      "name": "Every static cell has a terrain match",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "Combined static table has exactly one row per canonical cell",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "Static and dynamic non-key columns do not collide",
+      "passed": true,
+      "severity": "hard",
+      "detail": "collisions=[]"
+    },
+    {
+      "name": "Every dynamic row matched exactly one static row",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "Static joins preserve exactly 232,512 rows",
+      "passed": true,
+      "severity": "hard",
+      "detail": "rows=232,512"
+    },
+    {
+      "name": "Master panel has no duplicate cell-month keys",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "Master panel contains every required column",
+      "passed": true,
+      "severity": "hard",
+      "detail": "missing=[]"
+    },
+    {
+      "name": "year contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "month_number contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "peat_m2 contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "peat_frac contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "ndvi contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "ndwi contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "vv_asc_linear contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "vh_asc_linear contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "vv_desc_linear contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "vh_desc_linear contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "rainfall_mm contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "temperature_c contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "peat_depth_cm contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "bare_peat_fraction contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "drainage_fraction contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "slope_deg contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "elevation_m contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_qc_weight contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_valid_peat_fraction contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_clear_fraction contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s1_valid_peat_fraction_asc contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s1_valid_peat_fraction_desc contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s1_observation_count_asc contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s1_observation_count_desc contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s1_angle_asc_deg contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s1_angle_desc_deg contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s1_angle_valid_peat_fraction_asc contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s1_angle_valid_peat_fraction_desc contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_geometry_area_m2 contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_B2_sr_mean contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_B2_sr_valid_pixel_equivalents contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_B2_sr_valid_area_m2 contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_B4_sr_mean contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_B4_sr_valid_pixel_equivalents contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_B4_sr_valid_area_m2 contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_B8_sr_mean contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_B8_sr_valid_pixel_equivalents contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_B8_sr_valid_area_m2 contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_B11_sr_mean contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_B11_sr_valid_pixel_equivalents contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_B11_sr_valid_area_m2 contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_NDVI_mean contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_NDVI_valid_pixel_equivalents contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_NDVI_valid_area_m2 contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_NDWI_mean contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_NDWI_valid_pixel_equivalents contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_NDWI_valid_area_m2 contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_clear_count_mean contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_clear_count_valid_pixel_equivalents contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_clear_count_valid_area_m2 contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_available_count_mean contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_available_count_valid_pixel_equivalents contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_available_count_valid_area_m2 contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_NDVI_common_mask_mean contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_NDWI_common_mask_mean contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_core_common_valid_area_m2 contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_core_common_valid_pixel_equivalents contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_core_common_valid_peat_fraction contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_core_common_retention_of_NDVI contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_core_common_retention_of_NDWI contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_core_mask_symmetric_difference_area_m2 contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_core_mask_symmetric_difference_fraction_of_peat contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_core_mask_symmetric_difference_fraction_of_union contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_all_spectral_common_valid_area_m2 contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_all_spectral_common_valid_peat_fraction contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_B2_sr_and_NDVI_common_area_m2 contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_B2_sr_mask_difference_from_NDVI_area_m2 contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_B2_sr_mask_difference_from_NDVI_fraction_of_peat contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_B2_sr_all_spectral_common_mean contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_B4_sr_and_NDVI_common_area_m2 contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_B4_sr_mask_difference_from_NDVI_area_m2 contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_B4_sr_mask_difference_from_NDVI_fraction_of_peat contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_B4_sr_all_spectral_common_mean contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_B8_sr_and_NDVI_common_area_m2 contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_B8_sr_mask_difference_from_NDVI_area_m2 contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_B8_sr_mask_difference_from_NDVI_fraction_of_peat contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_B8_sr_all_spectral_common_mean contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_B11_sr_and_NDVI_common_area_m2 contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_B11_sr_mask_difference_from_NDVI_area_m2 contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_B11_sr_mask_difference_from_NDVI_fraction_of_peat contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_B11_sr_all_spectral_common_mean contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_NDVI_and_NDVI_common_area_m2 contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_NDVI_mask_difference_from_NDVI_area_m2 contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_NDVI_mask_difference_from_NDVI_fraction_of_peat contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_NDVI_all_spectral_common_mean contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_NDWI_and_NDVI_common_area_m2 contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_NDWI_mask_difference_from_NDVI_area_m2 contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_NDWI_mask_difference_from_NDVI_fraction_of_peat contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_NDWI_all_spectral_common_mean contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_year contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_month contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_source_tile_count contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_spectral_valid_peat_fraction contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_month_core_mask_mismatch_fraction contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_month_p99_cell_core_mask_mismatch_fraction contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_month_max_cell_core_mask_mismatch_fraction contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_NDVI_model_mean contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_NDWI_model_mean contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_qc_weight_candidate contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s1_VV_ASC_linear_peat_mean contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s1_VH_ASC_linear_peat_mean contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s1_VV_ASC_db_peat_mean contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s1_VH_ASC_db_peat_mean contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s1_VV_minus_VH_ASC_db contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s1_backscatter_observation_count_ASC_peat_mean contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s1_backscatter_observation_count_ASC_valid_area_mean contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s1_backscatter_valid_area_ASC_m2 contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s1_backscatter_valid_pixel_equivalents_ASC contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s1_backscatter_valid_peat_fraction_ASC contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s1_angle_ASC_deg_peat_mean contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s1_angle_observation_count_ASC_peat_mean contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s1_angle_observation_count_ASC_valid_area_mean contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s1_angle_valid_area_ASC_m2 contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s1_angle_valid_pixel_equivalents_ASC contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s1_angle_valid_peat_fraction_ASC contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s1_VV_DESC_linear_peat_mean contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s1_VH_DESC_linear_peat_mean contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s1_VV_DESC_db_peat_mean contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s1_VH_DESC_db_peat_mean contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s1_VV_minus_VH_DESC_db contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s1_backscatter_observation_count_DESC_peat_mean contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s1_backscatter_observation_count_DESC_valid_area_mean contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s1_backscatter_valid_area_DESC_m2 contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s1_backscatter_valid_pixel_equivalents_DESC contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s1_backscatter_valid_peat_fraction_DESC contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s1_angle_DESC_deg_peat_mean contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s1_angle_observation_count_DESC_peat_mean contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s1_angle_observation_count_DESC_valid_area_mean contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s1_angle_valid_area_DESC_m2 contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s1_angle_valid_pixel_equivalents_DESC contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s1_angle_valid_peat_fraction_DESC contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s1_S1_any_orbit_backscatter_valid_area_m2 contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s1_S1_both_orbits_backscatter_valid_area_m2 contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s1_S1_both_orbits_backscatter_valid_peat_fraction contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s1_S1_ASC_backscatter_retention_in_both_orbits contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s1_S1_DESC_backscatter_retention_in_both_orbits contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s1_S1_orbit_backscatter_mask_symmetric_difference_area_m2 contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "haduk_rainfall_mm contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "haduk_rainfall_spatial_coverage contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "haduk_tas_c contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "haduk_tas_spatial_coverage contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "peat_depth_mean_cm contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "peat_depth_median_cm contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "peat_depth_p10_cm contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "peat_depth_p90_cm contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "peat_depth_std_cm contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "peat_depth_min_cm contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "peat_depth_max_cm contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "peat_depth_valid_m2 contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "peat_depth_valid_fraction contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "bare_peat_m2 contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "bare_peat_frac_of_peat contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "bare_peat_frac_of_cell contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "bare_peat_source_layer_count contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "grip_area_m2 contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "grip_polygon_count contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "grip_frac_of_peat contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "grip_frac_of_cell contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "grip_slope_pct contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "grip_drop_m contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "grip_mean_depth_m contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "grip_mean_width_m contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "grip_min_depth_m contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "grip_max_depth_m contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "gully_area_m2 contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "gully_polygon_count contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "gully_frac_of_peat contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "gully_frac_of_cell contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "gully_slope_pct contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "gully_drop_m contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "gully_mean_depth_m contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "gully_mean_width_m contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "gully_min_depth_m contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "gully_max_depth_m contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "grip_or_gully_area_m2 contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "grip_or_gully_frac_of_peat contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "grip_or_gully_frac_of_cell contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "terrain_geometry_area_m2 contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "elevation_mean_m contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "elevation_median_m contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "elevation_p10_m contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "elevation_p90_m contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "elevation_std_m contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "elevation_min_m contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "elevation_max_m contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "elevation_spatial_coverage contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "slope_mean_deg contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "slope_median_deg contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "slope_p10_deg contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "slope_p90_deg contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "slope_std_deg contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "slope_min_deg contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "slope_max_deg contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "slope_spatial_coverage contains no infinite values",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "ndvi lies in its valid index range where present",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "ndwi lies in its valid index range where present",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "vv_asc_linear is positive wherever present",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "vh_asc_linear is positive wherever present",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "vv_desc_linear is positive wherever present",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "vh_desc_linear is positive wherever present",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "Monthly rainfall lies within the established sanity range",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "Monthly temperature lies within the established sanity range",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "HadUK rainfall covers at least 99.9% of each cell",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "HadUK temperature covers at least 99.9% of each cell",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_qc_weight lies in [0, 1] where present",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_valid_peat_fraction lies in [0, 1] where present",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s2_clear_fraction lies in [0, 1] where present",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s1_valid_peat_fraction_asc lies in [0, 1] where present",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s1_valid_peat_fraction_desc lies in [0, 1] where present",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s1_angle_valid_peat_fraction_asc lies in [0, 1] where present",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s1_angle_valid_peat_fraction_desc lies in [0, 1] where present",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s1_observation_count_asc is non-negative where present",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "s1_observation_count_desc is non-negative where present",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "Sentinel-2 usability agrees with model NDVI/NDWI availability",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "Sentinel-1 ASC availability agrees with coverage and VV/VH",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "Sentinel-1 DESC availability agrees with coverage and VV/VH",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "peat_depth_cm is constant within every cell",
+      "passed": true,
+      "severity": "hard",
+      "detail": "maximum_unique_values_per_cell=1"
+    },
+    {
+      "name": "bare_peat_fraction is constant within every cell",
+      "passed": true,
+      "severity": "hard",
+      "detail": "maximum_unique_values_per_cell=1"
+    },
+    {
+      "name": "drainage_fraction is constant within every cell",
+      "passed": true,
+      "severity": "hard",
+      "detail": "maximum_unique_values_per_cell=1"
+    },
+    {
+      "name": "slope_deg is constant within every cell",
+      "passed": true,
+      "severity": "hard",
+      "detail": "maximum_unique_values_per_cell=1"
+    },
+    {
+      "name": "elevation_m is constant within every cell",
+      "passed": true,
+      "severity": "hard",
+      "detail": "maximum_unique_values_per_cell=1"
+    },
+    {
+      "name": "The master panel provides every consecutive transition slot",
+      "passed": true,
+      "severity": "hard",
+      "detail": "found=230,090; expected=230,090"
+    },
+    {
+      "name": "All-transitions table has exactly 230,090 rows",
+      "passed": true,
+      "severity": "hard",
+      "detail": "rows=230,090"
+    },
+    {
+      "name": "All-transitions table has unique cell/date_t keys",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "At least one transition passes the core eligibility contract",
+      "passed": true,
+      "severity": "hard",
+      "detail": "eligible=216,564"
+    },
+    {
+      "name": "Candidate sample weights lie in [0, 1]",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "Final outputs do not already exist unless --overwrite is supplied",
+      "passed": true,
+      "severity": "hard",
+      "detail": "existing=[]"
+    },
+    {
+      "name": "Written master panel passes its key contract",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "Written all-transitions table passes its key contract",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    },
+    {
+      "name": "Written eligible-transitions table passes its eligibility contract",
+      "passed": true,
+      "severity": "hard",
+      "detail": ""
+    }
+  ],
+  "warnings": []
+}
